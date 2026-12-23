@@ -163,7 +163,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     <div class="keys">
       <span class="key"><span class="chip pa" style="margin:0">PA</span>alguém abriu 2 gols</span>
       <span class="key"><span class="chip dg" style="margin:0">DG</span>abriu 2 e cedeu empate ou virada</span>
-      <span class="key"><span class="chip rc" style="margin:0">reagiu</span>quem estava 2 atrás marcou depois</span>
+      <span class="key"><span class="chip rc" style="margin:0">reação</span>quem estava 2 atrás marcou depois</span>
     </div>
   </div>
 
@@ -344,7 +344,23 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     return dias[d.getUTCDay()] + ' ' + String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + (hora ? ' · ' + hora : '');
   }
 
-  var KLABEL = { dg: 'DG', rc: 'reagiu', pa: 'PA', no: 'sem PA' };
+  var KLABEL = { dg: 'DG', rc: 'reação', pa: 'PA', no: 'sem PA' };
+  // Quem abriu os 2 gols, do ponto de vista do time da linha: 'abriu' ou 'sofreu'
+  function side(seq) {
+    var parts = String(seq || '').split(/,\s*/);
+    for (var i = 0; i < parts.length; i++) {
+      var m = /^(\d+)-(\d+)/.exec(parts[i].trim());
+      if (m && Math.abs(+m[1] - +m[2]) >= 2) return +m[1] > +m[2] ? 'abriu' : 'sofreu';
+    }
+    return null;
+  }
+  // Texto do selo para um jogo de um time (a perspectiva do time)
+  function teamLabel(it) {
+    var k = kind(it), sd = side(it.sequencia);
+    if (k === 'no' || !sd) return KLABEL[k];
+    var t = { dg: ['cedeu DG', 'buscou DG'], rc: ['levou reação', 'reagiu'], pa: ['abriu 2', 'levou 2'] }[k];
+    return sd === 'abriu' ? t[0] : t[1];
+  }
   function kind(it) { return yes(it.dg) ? 'dg' : yes(it.reacao) ? 'rc' : yes(it.pa) ? 'pa' : 'no'; }
   function count(items) { var c = { pa: 0, dg: 0, rc: 0 }; items.forEach(function (it) { if (yes(it.pa)) c.pa++; if (yes(it.dg)) c.dg++; if (yes(it.dg) || yes(it.reacao)) c.rc++; }); return c; }
   function resultOf(p) { var m = /^(\d+)-(\d+)/.exec(p || ''); if (!m) return 'e'; return +m[1] > +m[2] ? 'v' : +m[1] < +m[2] ? 'd' : 'e'; }
@@ -430,17 +446,17 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
           if (!items.length) dots.append(el('span', 'f-none', 'sem jogos recentes'));
           items.forEach(function (it) {
             var k = kind(it), d = el('span', 'dot2 ' + k);
-            d.title = (it.jogo || ((it.adversario || '') + ' ' + (it.placar || ''))) + ' · ' + KLABEL[k];
+            d.title = (it.jogo || ((it.adversario || '') + ' ' + (it.placar || ''))) + ' · ' + (x[1] === 'confrontos' ? KLABEL[k] : teamLabel(it));
             dots.append(d);
           });
           r.append(dots);
           var c = count(items);
-          r.append(el('div', 'f-count', items.length ? (c.dg + ' DG · ' + c.rc + ' reagiu · ' + c.pa + ' PA') : ''));
+          r.append(el('div', 'f-count', items.length ? (c.dg + ' DG · ' + c.rc + ' c/ reação · ' + c.pa + ' PA') : ''));
           form.append(r);
         });
         hist.append(form);
         var leg = el('div', 'f-leg');
-        [['dg', 'DG'], ['rc', 'reagiu'], ['pa', 'PA sem reação'], ['no', 'sem PA']].forEach(function (x) {
+        [['dg', 'DG'], ['rc', 'teve reação'], ['pa', 'PA sem reação'], ['no', 'sem PA']].forEach(function (x) {
           var sp = el('span'); sp.append(el('span', 'dot2 ' + x[0]), document.createTextNode(x[1])); leg.append(sp);
         });
         hist.append(leg);
@@ -462,7 +478,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
               top.append(el('span', 'g-score', it.placar || ''));
             }
             var k = kind(it);
-            if (k !== 'no') top.append(el('span', 'chip ' + k, KLABEL[k]));
+            if (k !== 'no') top.append(el('span', 'chip ' + k, x[1] === 'confrontos' ? KLABEL[k] : teamLabel(it)));
             row.append(top);
             var meta = el('div', 'g-meta');
             if (it.data) meta.append(el('span', 'g-date', fmtDate(it.data, '')));

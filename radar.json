@@ -1,4 +1,5 @@
 {
+ "atualizado_em": "2026-12-23T13:47:03Z",
  "rows": [
   {
    "id": "pl-new-mci-2612",
@@ -10,11 +11,136 @@
    "visitante": "Manchester City",
    "favorito": "Manchester City",
    "odd_favorito": 1.78,
-   "nota": 82,
+   "nota": 78,
    "nivel": "Forte",
-   "abre2": "O City tem elenco para abrir 2 gols, e o Newcastle joga aberto em casa, o que dá espaço para contra-ataque.",
-   "reacao": "O Newcastle é o time em melhor fase da liga (13 pontos nos últimos 6 jogos) e o City venceu só 4 dos últimos 14. Os palpites de 'ambos marcam' apontam esse jogo.",
-   "contra": "Favorito sem odd baixa (1.78): abrir 2 gols de vantagem não é garantido."
+   "abre2": "O City marcou 2+ em 3 dos últimos 5 e seus jogos têm média de 3,8 gols. O Newcastle perdeu 0-1 em casa para o Sunderland.",
+   "reacao": "O Newcastle marca muito: 4-1 em Brentford, 3-0 em Ipswich, e Barnes vive fase artilheira. O City cede gols no fim: 2-0 → 2-1 contra o Hull (86') e 3-3 com o Chelsea.",
+   "contra": "Nos confrontos, quando alguém abriu 2 (0-2 na Copa da Liga, 4-0 em 2025) não houve reação.",
+   "resumo_historico": "Newcastle: 3 PA e 0 DG nos últimos 5. Manchester City: 2 PA e 0 DG. Confrontos: 2 PA e 0 DG nos últimos 4.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Brentford",
+     "local": "F",
+     "placar": "4-1",
+     "sequencia": "0-1 4', 1-1 34', 2-1 47', 3-1 51', 4-1 57'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-12",
+     "adversario": "Ipswich",
+     "local": "F",
+     "placar": "3-0",
+     "sequencia": "1-0 1', 2-0 6', 3-0 9'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-06",
+     "adversario": "Sunderland",
+     "local": "C",
+     "placar": "0-1",
+     "sequencia": "0-1 45+5'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Manchester United",
+     "local": "C",
+     "placar": "2-1",
+     "sequencia": "1-0 30', 2-0 85', 2-1 88'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-11-29",
+     "adversario": "Brighton",
+     "local": "F",
+     "placar": "1-0",
+     "sequencia": "1-0 8'",
+     "pa": false,
+     "dg": false
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Hull City",
+     "local": "C",
+     "placar": "2-1",
+     "sequencia": "1-0 42', 2-0 76', 2-1 86'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-15",
+     "adversario": "Bradford (Copa da Liga)",
+     "local": "C",
+     "placar": "5-0",
+     "sequencia": "1-0 3', 2-0 33', 3-0 47', 4-0 51', 5-0 53'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-12",
+     "adversario": "Chelsea",
+     "local": "C",
+     "placar": "3-3",
+     "sequencia": "0-1 20', 1-1 52', 2-1 62', 2-2 75', 2-3 78', 3-3 84'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-08",
+     "adversario": "Barcelona (Champions)",
+     "local": "F",
+     "placar": "1-2",
+     "sequencia": "0-1 34', 1-1 73', 1-2 78'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Brentford",
+     "local": "F",
+     "placar": "1-1",
+     "sequencia": "1-0 45', 1-1 88'",
+     "pa": false,
+     "dg": false
+    }
+   ],
+   "confrontos": [
+    {
+     "data": "2026-02-22",
+     "jogo": "Man City 2-1 Newcastle",
+     "sequencia": "",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-01-13",
+     "jogo": "Newcastle 0-2 Man City (Copa da Liga)",
+     "sequencia": "",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "",
+     "jogo": "Newcastle 2-1 Man City (nov/2025)",
+     "sequencia": "1-0 63', 1-1, 2-1 70'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "",
+     "jogo": "Man City 4-0 Newcastle (fev/2025)",
+     "sequencia": "",
+     "pa": true,
+     "dg": false
+    }
+   ]
   },
   {
    "id": "pl-cry-ars-2712",
@@ -28,29 +154,138 @@
    "odd_favorito": null,
    "nota": 74,
    "nivel": "Forte",
-   "abre2": "O Arsenal é favorito claro (cerca de 61% nos modelos) e fez 4-1 no Bournemouth e 3-2 no United recentemente.",
-   "reacao": "O Arsenal vem cedendo empates: 2-2 com o City, 1-1 com o Brentford e 1-1 com o Tottenham nos últimos jogos.",
-   "contra": "Os modelos preveem 1-0 Arsenal: jogo pode ser mais travado do que o ideal. Odd ainda não confirmada."
-  },
-  {
-   "id": "pl-ful-bha-2612",
-   "rank": 3,
-   "liga": "Premier League",
-   "data": "2026-12-26",
-   "hora": "12:00",
-   "mandante": "Fulham",
-   "visitante": "Brighton",
-   "favorito": "Brighton",
-   "odd_favorito": 1.85,
-   "nota": 70,
-   "nivel": "Bom",
-   "abre2": "O Brighton é a surpresa da temporada (3º colocado) e chega como favorito fora de casa.",
-   "reacao": "O Brighton já abriu 2-0 e cedeu o empate contra o Monaco na Conference League neste mês. O Fulham em casa, brigando contra o rebaixamento, vai precisar reagir.",
-   "contra": "A defesa do Brighton é sólida na maioria dos jogos; o caso do Monaco pode ter sido exceção."
+   "abre2": "O Arsenal abriu 2 em 2 dos últimos 3 em casa (2-0 no United, 4-1 no Bournemouth) e o Palace já sofreu 38 gols em 16 jogos, perdendo 5 de 7 em casa.",
+   "reacao": "O Palace é o time que mais vive jogo louco: 3-3 com a Villa (vinha 3-0) e 2-2 com o Sunderland (vinha 2-0). O Arsenal deixou o United diminuir de 2-0 para 2-1 e de 3-1 para 3-2.",
+   "contra": "Os últimos 4 confrontos foram travados (1-0, 1-1, 2-2, 1-2), sem nenhum PA.",
+   "resumo_historico": "Crystal Palace: 3 PA e 2 DG nos últimos 5. Arsenal: 2 PA e 0 DG. Confrontos: 0 PA e 0 DG nos últimos 4.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Sunderland",
+     "local": "F",
+     "placar": "2-2",
+     "sequencia": "1-0 18', 2-0 45+3', 2-1 54', 2-2 90+5'",
+     "pa": true,
+     "dg": true
+    },
+    {
+     "data": "2026-12-16",
+     "adversario": "Sunderland (Copa da Liga)",
+     "local": "C",
+     "placar": "1-0",
+     "sequencia": "1-0 42'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Manchester United",
+     "local": "C",
+     "placar": "2-1",
+     "sequencia": "1-0 35', 2-0 59', 2-1 81'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-10",
+     "adversario": "Jagiellonia (Liga Europa)",
+     "local": "F",
+     "placar": "2-2",
+     "sequencia": "1-0 16', 1-1 22', 1-2 45+5', 2-2 64'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Aston Villa",
+     "local": "F",
+     "placar": "3-3",
+     "sequencia": "1-0 13', 2-0 35', 3-0 42', 3-1 79', 3-2 84', 3-3 90+5'",
+     "pa": true,
+     "dg": true
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-20",
+     "adversario": "Manchester United",
+     "local": "C",
+     "placar": "3-2",
+     "sequencia": "1-0 7', 2-0 32', 2-1 45+4', 3-1 49', 3-2 52'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Bournemouth",
+     "local": "C",
+     "placar": "4-1",
+     "sequencia": "1-0 9', 1-1 32', 2-1 52', 3-1 56', 4-1 75'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-06",
+     "adversario": "Tottenham",
+     "local": "F",
+     "placar": "1-1",
+     "sequencia": "0-1 37', 1-1 74'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Brentford",
+     "local": "F",
+     "placar": "1-1",
+     "sequencia": "1-0 29', 1-1 88'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-11-29",
+     "adversario": "Manchester City",
+     "local": "C",
+     "placar": "2-2",
+     "sequencia": "0-1 34', 1-1 40', 1-2 48', 2-2 83'",
+     "pa": false,
+     "dg": false
+    }
+   ],
+   "confrontos": [
+    {
+     "data": "2026-05-24",
+     "jogo": "Crystal Palace 1-2 Arsenal",
+     "sequencia": "",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2025-12-23",
+     "jogo": "Arsenal 1-1 Crystal Palace (Copa da Liga)",
+     "sequencia": "1-0 80', 1-1 nos acréscimos",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2025-10-26",
+     "jogo": "Arsenal 1-0 Crystal Palace",
+     "sequencia": "1-0 39'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2025-04-23",
+     "jogo": "Arsenal 2-2 Crystal Palace",
+     "sequencia": "1-0, 1-1, 2-1, 2-2",
+     "pa": false,
+     "dg": false
+    }
+   ]
   },
   {
    "id": "pl-hul-liv-2612",
-   "rank": 4,
+   "rank": 3,
    "liga": "Premier League",
    "data": "2026-12-26",
    "hora": "14:30",
@@ -60,13 +295,363 @@
    "odd_favorito": 1.56,
    "nota": 66,
    "nivel": "Bom",
-   "abre2": "O Liverpool é o favorito mais forte do dia (1.56) e tem ataque para abrir 2 gols fora de casa.",
-   "reacao": "O Hull era invicto em casa até meados de dezembro e joga com a torcida empurrando.",
-   "contra": "O Hull joga fechado (5-4-1); a reação depende de bola parada e contra-ataque."
+   "abre2": "O Liverpool abriu 4-0 no Bournemouth e venceu o Tottenham por 2-1; o Hull tem PA em 4 dos últimos 5 jogos.",
+   "reacao": "O Hull está invicto em casa e reage: buscou 1-1 com o Forest e fez 2-0 no Tottenham. O Liverpool levou 4-0 → 4-2 do Bournemouth e levou a virada do Porto (1-0 para 1-2).",
+   "contra": "O Liverpool anda travado no ataque (0-0 com o Leeds, 0-3 no Chelsea) e não tem Gravenberch e Araújo.",
+   "resumo_historico": "Hull City: 4 PA e 0 DG nos últimos 5. Liverpool: 2 PA e 0 DG. Confrontos: 3 PA e 0 DG nos últimos 3.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Manchester City",
+     "local": "F",
+     "placar": "1-2",
+     "sequencia": "0-1 42', 0-2 76', 1-2 86'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-14",
+     "adversario": "Tottenham",
+     "local": "C",
+     "placar": "2-0",
+     "sequencia": "1-0 10', 2-0 21'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Bournemouth",
+     "local": "F",
+     "placar": "2-0",
+     "sequencia": "1-0 29', 2-0 67'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Nottingham Forest",
+     "local": "C",
+     "placar": "1-1",
+     "sequencia": "0-1 43', 1-1 45+10'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-11-29",
+     "adversario": "Crystal Palace",
+     "local": "F",
+     "placar": "3-2",
+     "sequencia": "1-0 38', 2-0 48', 3-0 80', 3-1 90', 3-2 90+5'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Tottenham",
+     "local": "C",
+     "placar": "2-1",
+     "sequencia": "1-0 37', 1-1 55', 2-1 83'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-16",
+     "adversario": "Bournemouth (Copa da Liga)",
+     "local": "C",
+     "placar": "4-2",
+     "sequencia": "1-0 36', 2-0 40', 3-0 50', 4-0 58', 4-1 62', 4-2 73'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-12",
+     "adversario": "Leeds",
+     "local": "C",
+     "placar": "0-0",
+     "sequencia": "sem gols",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-09",
+     "adversario": "Porto (Champions)",
+     "local": "C",
+     "placar": "1-2",
+     "sequencia": "1-0 60', 1-1 80', 1-2 89'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Chelsea",
+     "local": "F",
+     "placar": "0-3",
+     "sequencia": "0-1 17', 0-2 82', 0-3 87'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "confrontos": [
+    {
+     "data": "2017-02-04",
+     "jogo": "Hull 2-0 Liverpool",
+     "sequencia": "",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "",
+     "jogo": "Liverpool 5-1 Hull (set/2016)",
+     "sequencia": "",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "",
+     "jogo": "Hull 3-1 Liverpool (dez/2013)",
+     "sequencia": "",
+     "pa": true,
+     "dg": false
+    }
+   ]
+  },
+  {
+   "id": "pl-cov-che-2712",
+   "rank": 4,
+   "liga": "Premier League",
+   "data": "2026-12-27",
+   "hora": "11:00",
+   "mandante": "Coventry",
+   "visitante": "Chelsea",
+   "favorito": "Chelsea",
+   "odd_favorito": null,
+   "nota": 62,
+   "nivel": "Bom",
+   "abre2": "O Coventry levou 0-6 da Villa, 1-3 do United (0-3 aos 30') e 0-3 do Leeds; teve PA contra si em 4 dos últimos 5.",
+   "reacao": "O Chelsea tem só 3 jogos sem sofrer gol na temporada e seus jogos têm média de 3,8 gols (3-3 com o City, 2-3 no Forest). O Coventry empatou o Bournemouth aos 89'.",
+   "contra": "O Chelsea vem de 0-2 em casa para a Villa, e o Coventry marca pouco (17 gols em 16 jogos).",
+   "resumo_historico": "Coventry: 4 PA e 0 DG nos últimos 5. Chelsea: 3 PA e 0 DG. Confrontos: sem confrontos recentes.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Bournemouth",
+     "local": "F",
+     "placar": "1-1",
+     "sequencia": "0-1 45+1', 1-1 89'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Aston Villa",
+     "local": "C",
+     "placar": "0-6",
+     "sequencia": "0-1 13', 0-2 18', 0-3 49', 0-4 78', 0-5 80', 0-6 89'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Manchester United",
+     "local": "F",
+     "placar": "1-3",
+     "sequencia": "0-1 8', 0-2 10', 0-3 30', 1-3 53'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-01",
+     "adversario": "Ipswich",
+     "local": "C",
+     "placar": "2-0",
+     "sequencia": "1-0 42', 2-0 88'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-11-28",
+     "adversario": "Leeds",
+     "local": "F",
+     "placar": "0-3",
+     "sequencia": "0-1 40', 0-2 45', 0-3 66'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-21",
+     "adversario": "Aston Villa",
+     "local": "C",
+     "placar": "0-2",
+     "sequencia": "0-1 9', 0-2 37'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-12",
+     "adversario": "Manchester City",
+     "local": "F",
+     "placar": "3-3",
+     "sequencia": "1-0 20', 1-1 52', 1-2 62', 2-2 75', 3-2 78', 3-3 84'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Liverpool",
+     "local": "C",
+     "placar": "3-0",
+     "sequencia": "1-0 17', 2-0 82', 3-0 87'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Crystal Palace",
+     "local": "C",
+     "placar": "2-1",
+     "sequencia": "0-1 49', 1-1 90+4', 2-1 90+6'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-11-27",
+     "adversario": "Nottingham Forest",
+     "local": "F",
+     "placar": "2-3",
+     "sequencia": "0-1 5', 0-2 51', 1-2 54', 1-3 72', 2-3 89'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "confrontos": []
+  },
+  {
+   "id": "pl-ful-bha-2612",
+   "rank": 5,
+   "liga": "Premier League",
+   "data": "2026-12-26",
+   "hora": "12:00",
+   "mandante": "Fulham",
+   "visitante": "Brighton",
+   "favorito": "Brighton",
+   "odd_favorito": 1.85,
+   "nota": 58,
+   "nivel": "Bom",
+   "abre2": "O Brighton fez 4-0 no Ipswich, 2-0 no Everton e no Monaco; tem o melhor saldo da liga (+21). O Fulham levou 0-2 do Brentford em 12 minutos.",
+   "reacao": "O Brighton cedeu duas vezes: 2-0 → 2-2 com o Monaco (DG) e 2-0 → 2-1 com o Everton. No último confronto o Fulham virou 0-1 para 2-1.",
+   "contra": "O Fulham não ganha desde outubro, não marcou nos últimos 2 e tem dois titulares suspensos.",
+   "resumo_historico": "Fulham: 2 PA e 0 DG nos últimos 5. Brighton: 3 PA e 1 DG. Confrontos: 0 PA e 0 DG nos últimos 1.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Leeds",
+     "local": "F",
+     "placar": "0-3",
+     "sequencia": "0-1 78', 0-2 86', 0-3 90+2'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-12",
+     "adversario": "Brentford",
+     "local": "C",
+     "placar": "0-2",
+     "sequencia": "0-1 5', 0-2 12'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-06",
+     "adversario": "Everton",
+     "local": "F",
+     "placar": "2-2",
+     "sequencia": "0-1 19', 1-1 22', 1-2 68', 2-2 82'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-03",
+     "adversario": "Tottenham",
+     "local": "F",
+     "placar": "1-1",
+     "sequencia": "1-0 21', 1-1 60'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-11-29",
+     "adversario": "Bournemouth",
+     "local": "C",
+     "placar": "1-2",
+     "sequencia": "0-1 21', 1-1 28', 1-2 62'",
+     "pa": false,
+     "dg": false
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-20",
+     "adversario": "Ipswich",
+     "local": "C",
+     "placar": "4-0",
+     "sequencia": "1-0 36', 2-0 59', 3-0 68', 4-0 82'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-17",
+     "adversario": "Panathinaikos (Conference)",
+     "local": "F",
+     "placar": "1-1",
+     "sequencia": "1-0 32', 1-1 62'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Everton",
+     "local": "C",
+     "placar": "2-1",
+     "sequencia": "1-0 21', 2-0 61', 2-1 72'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-10",
+     "adversario": "Monaco (Conference)",
+     "local": "C",
+     "placar": "2-2",
+     "sequencia": "1-0 6', 2-0 54', 2-1 73', 2-2 75'",
+     "pa": true,
+     "dg": true
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Nottingham Forest",
+     "local": "F",
+     "placar": "0-0",
+     "sequencia": "sem gols",
+     "pa": false,
+     "dg": false
+    }
+   ],
+   "confrontos": [
+    {
+     "data": "2026-01-24",
+     "jogo": "Fulham 2-1 Brighton",
+     "sequencia": "0-1 28', 1-1 72', 2-1 90+2'",
+     "pa": false,
+     "dg": false
+    }
+   ]
   },
   {
    "id": "pl-ips-bre-2612",
-   "rank": 5,
+   "rank": 6,
    "liga": "Premier League",
    "data": "2026-12-26",
    "hora": "12:00",
@@ -74,15 +659,267 @@
    "visitante": "Brentford",
    "favorito": "Brentford",
    "odd_favorito": 1.67,
-   "nota": 58,
+   "nota": 55,
    "nivel": "Bom",
-   "abre2": "O Brentford é favorito fora (1.67) e fez 4-0 no Manchester United recentemente.",
-   "reacao": "O Ipswich em casa tende a se lançar ao ataque se sair atrás.",
-   "contra": "Encontrei pouca informação de forma recente do Ipswich: leitura menos segura."
+   "abre2": "O Brentford fez 4-0 no United e 2-0 no Fulham em 12 minutos; o Ipswich levou 0-4, 0-3 e 0-2 nos últimos 4.",
+   "reacao": "O Ipswich buscou 2-2 com a Villa duas vezes no mesmo jogo. O último Brentford 4-3 Ipswich foi jogo aberto.",
+   "contra": "O Ipswich não marca há 2 jogos: o mais provável é o Brentford abrir e o jogo morrer.",
+   "resumo_historico": "Ipswich: 3 PA e 0 DG nos últimos 5. Brentford: 3 PA e 0 DG. Confrontos: 0 PA e 0 DG nos últimos 2.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-20",
+     "adversario": "Brighton",
+     "local": "F",
+     "placar": "0-4",
+     "sequencia": "0-1 36', 0-2 59', 0-3 68', 0-4 82'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-12",
+     "adversario": "Newcastle",
+     "local": "C",
+     "placar": "0-3",
+     "sequencia": "0-1 1', 0-2 6', 0-3 9'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Leeds",
+     "local": "F",
+     "placar": "1-2",
+     "sequencia": "0-1 4', 1-1 68', 1-2 90+1'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-01",
+     "adversario": "Coventry",
+     "local": "F",
+     "placar": "0-2",
+     "sequencia": "0-1 42', 0-2 88'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-11-28",
+     "adversario": "Aston Villa",
+     "local": "C",
+     "placar": "2-2",
+     "sequencia": "0-1 16', 1-1 18', 1-2 26', 2-2 56'",
+     "pa": false,
+     "dg": false
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Newcastle",
+     "local": "C",
+     "placar": "1-4",
+     "sequencia": "1-0 4', 1-1 34', 1-2 47', 1-3 51', 1-4 57'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-12",
+     "adversario": "Fulham",
+     "local": "F",
+     "placar": "2-0",
+     "sequencia": "1-0 5', 2-0 12'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Manchester City",
+     "local": "C",
+     "placar": "1-1",
+     "sequencia": "0-1 45', 1-1 88'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Arsenal",
+     "local": "C",
+     "placar": "1-1",
+     "sequencia": "0-1 29', 1-1 88'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-11-28",
+     "adversario": "Manchester United",
+     "local": "F",
+     "placar": "4-0",
+     "sequencia": "1-0 19', 2-0 32', 3-0 82', 4-0 90+1'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "confrontos": [
+    {
+     "data": "2025-05-10",
+     "jogo": "Ipswich 0-1 Brentford",
+     "sequencia": "",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2024-10-26",
+     "jogo": "Brentford 4-3 Ipswich",
+     "sequencia": "",
+     "pa": false,
+     "dg": false
+    }
+   ]
+  },
+  {
+   "id": "pl-mun-nfo-2712",
+   "rank": 7,
+   "liga": "Premier League",
+   "data": "2026-12-27",
+   "hora": "13:30",
+   "mandante": "Manchester United",
+   "visitante": "Nottingham Forest",
+   "favorito": "Manchester United",
+   "odd_favorito": null,
+   "nota": 54,
+   "nivel": "Médio",
+   "abre2": "O United abriu 3-0 no Coventry em 30 minutos; o Forest abriu 2-0 no Everton e 3-1 no Chelsea.",
+   "reacao": "Os dois deixam reagir: o United foi de 3-0 a 3-1, o Forest de 2-0 a 2-1 e de 3-1 a 3-2. No último confronto foi 3-0 → 3-2 para o United.",
+   "contra": "O United é o lanterna (11 pontos) e perdeu 4 dos últimos 5: difícil abrir 2.",
+   "resumo_historico": "Manchester United: 4 PA e 0 DG nos últimos 5. Nottingham Forest: 2 PA e 0 DG. Confrontos: 1 PA e 0 DG nos últimos 4.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-20",
+     "adversario": "Arsenal",
+     "local": "F",
+     "placar": "2-3",
+     "sequencia": "0-1 7', 0-2 32', 1-2 45+4', 1-3 49', 2-3 52'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Crystal Palace",
+     "local": "F",
+     "placar": "1-2",
+     "sequencia": "0-1 35', 0-2 59', 1-2 81'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-08",
+     "adversario": "RB Leipzig (Champions)",
+     "local": "C",
+     "placar": "1-1",
+     "sequencia": "1-0 33', 1-1 (minuto não informado)",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Coventry",
+     "local": "C",
+     "placar": "3-1",
+     "sequencia": "1-0 8', 2-0 10', 3-0 30', 3-1 53'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Newcastle",
+     "local": "F",
+     "placar": "1-2",
+     "sequencia": "0-1 30', 0-2 85', 1-2 88'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-20",
+     "adversario": "Everton",
+     "local": "C",
+     "placar": "2-1",
+     "sequencia": "1-0 42', 2-0 60', 2-1 75'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Sunderland",
+     "local": "F",
+     "placar": "2-2",
+     "sequencia": "0-1 4', 1-1 45+2', 2-1 52', 2-2 61'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Brighton",
+     "local": "C",
+     "placar": "0-0",
+     "sequencia": "sem gols",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Hull City",
+     "local": "F",
+     "placar": "1-1",
+     "sequencia": "1-0 43', 1-1 45+10'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-11-27",
+     "adversario": "Chelsea",
+     "local": "C",
+     "placar": "3-2",
+     "sequencia": "1-0 5', 2-0 51', 2-1 54', 3-1 72', 3-2 89'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "confrontos": [
+    {
+     "data": "2026-05-17",
+     "jogo": "Man United 3-2 Forest",
+     "sequencia": "1-0 5', 2-0 55', 3-0 76', depois 3-1 e 3-2",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2025-11-01",
+     "jogo": "Forest 2-2 Man United",
+     "sequencia": "",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2025-04-01",
+     "jogo": "Forest 1-0 Man United",
+     "sequencia": "",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2024-12-07",
+     "jogo": "Man United 2-3 Forest",
+     "sequencia": "",
+     "pa": false,
+     "dg": false
+    }
+   ]
   },
   {
    "id": "pl-avl-lee-2612",
-   "rank": 6,
+   "rank": 8,
    "liga": "Premier League",
    "data": "2026-12-26",
    "hora": "09:30",
@@ -92,29 +929,124 @@
    "odd_favorito": 2.15,
    "nota": 52,
    "nivel": "Médio",
-   "abre2": "O Villa é favorito leve em casa; o Leeds fez 3-0 no Coventry, então os dois lados podem abrir vantagem.",
-   "reacao": "Jogo equilibrado, com palpites de 2-1: quem sair atrás tem nível para buscar.",
-   "contra": "Sem favorito claro (2.15): abrir 2 gols de vantagem é menos provável."
-  },
-  {
-   "id": "pl-cov-che-2712",
-   "rank": 7,
-   "liga": "Premier League",
-   "data": "2026-12-27",
-   "hora": "11:00",
-   "mandante": "Coventry",
-   "visitante": "Chelsea",
-   "favorito": "Chelsea",
-   "odd_favorito": null,
-   "nota": 45,
-   "nivel": "Médio",
-   "abre2": "O Chelsea é favorito na maioria dos modelos (cerca de 51%), e o Coventry levou 3-0 do Leeds.",
-   "reacao": "Alguns modelos dão o Coventry até como favorito em casa: há capacidade de reação.",
-   "contra": "Modelos totalmente divididos e previsão de 1-0: pouca convicção."
+   "abre2": "A Villa fez 6-0 no Coventry e 2-0 no Chelsea fora; seus jogos têm média de 4,2 gols.",
+   "reacao": "A Villa buscou 3-3 depois de estar 0-3 contra o Palace. O Leeds tem Calvert-Lewin em alta.",
+   "contra": "O Leeds só levou 12 gols em 16 jogos e os 2 confrontos da última temporada foram 1-1 e 1-2.",
+   "resumo_historico": "Aston Villa: 3 PA e 1 DG nos últimos 5. Leeds: 3 PA e 0 DG. Confrontos: 0 PA e 0 DG nos últimos 2.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-21",
+     "adversario": "Chelsea",
+     "local": "F",
+     "placar": "2-0",
+     "sequencia": "1-0 9', 2-0 37'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Coventry",
+     "local": "F",
+     "placar": "6-0",
+     "sequencia": "1-0 13', 2-0 18', 3-0 49', 4-0 78', 5-0 80', 6-0 89'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Crystal Palace",
+     "local": "C",
+     "placar": "3-3",
+     "sequencia": "0-1 13', 0-2 35', 0-3 42', 1-3 79', 2-3 84', 3-3 90+5'",
+     "pa": true,
+     "dg": true
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Everton",
+     "local": "C",
+     "placar": "2-1",
+     "sequencia": "0-1 7', 1-1 60', 2-1 75'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-11-28",
+     "adversario": "Ipswich",
+     "local": "F",
+     "placar": "2-2",
+     "sequencia": "1-0 16', 1-1 18', 2-1 26', 2-2 56'",
+     "pa": false,
+     "dg": false
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Fulham",
+     "local": "C",
+     "placar": "3-0",
+     "sequencia": "1-0 78', 2-0 86', 3-0 90+2'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-12",
+     "adversario": "Liverpool",
+     "local": "F",
+     "placar": "0-0",
+     "sequencia": "sem gols",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Ipswich",
+     "local": "C",
+     "placar": "2-1",
+     "sequencia": "1-0 4', 1-1 68', 2-1 90+1'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Manchester City",
+     "local": "F",
+     "placar": "0-2",
+     "sequencia": "0-1 28', 0-2 40'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-11-28",
+     "adversario": "Coventry",
+     "local": "C",
+     "placar": "3-0",
+     "sequencia": "1-0 40', 2-0 45', 3-0 66'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "confrontos": [
+    {
+     "data": "",
+     "jogo": "Aston Villa 1-1 Leeds (2025/26)",
+     "sequencia": "0-1 31', 1-1",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2025-11-23",
+     "jogo": "Leeds 1-2 Aston Villa",
+     "sequencia": "1-0 8', 1-1 48', 1-2 75'",
+     "pa": false,
+     "dg": false
+    }
+   ]
   },
   {
    "id": "pl-eve-sun-2612",
-   "rank": 8,
+   "rank": 9,
    "liga": "Premier League",
    "data": "2026-12-26",
    "hora": "12:00",
@@ -122,27 +1054,122 @@
    "visitante": "Sunderland",
    "favorito": "Everton",
    "odd_favorito": 1.83,
-   "nota": 40,
-   "nivel": "Fraco",
-   "abre2": "O Everton é favorito em casa (1.83).",
-   "reacao": "O Sunderland pode buscar, mas os palpites apontam 1-1, jogo de poucos gols.",
-   "contra": "Perfil de jogo travado: o cenário de 2 gols de vantagem é improvável."
-  },
-  {
-   "id": "pl-mun-nfo-2712",
-   "rank": 9,
-   "liga": "Premier League",
-   "data": "2026-12-27",
-   "hora": "13:30",
-   "mandante": "Manchester United",
-   "visitante": "Nottingham Forest",
-   "favorito": "Manchester United",
-   "odd_favorito": null,
-   "nota": 35,
-   "nivel": "Fraco",
-   "abre2": "O United é favorito leve mesmo sendo lanterna.",
-   "reacao": "O Forest pode reagir contra um United frágil (levou 4-0 do Brentford).",
-   "contra": "Um time na lanterna dificilmente abre 2 gols; modelos preveem 1-0."
+   "nota": 50,
+   "nivel": "Médio",
+   "abre2": "O Everton perde só 1 de 7 em casa e fez 4-0 no Fleetwood pela Copa da Liga.",
+   "reacao": "O Sunderland acabou de buscar 0-2 → 2-2 com o Palace (DG) e 1-2 → 2-2 com o Forest. No último confronto em Liverpool ele virou para 3-1.",
+   "contra": "O Everton não ganha na liga há 5 jogos: abrir 2 é difícil.",
+   "resumo_historico": "Everton: 3 PA e 0 DG nos últimos 5. Sunderland: 2 PA e 1 DG. Confrontos: 1 PA e 0 DG nos últimos 2.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-20",
+     "adversario": "Nottingham Forest",
+     "local": "F",
+     "placar": "1-2",
+     "sequencia": "0-1 42', 0-2 60', 1-2 75'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-17",
+     "adversario": "Fleetwood (Copa da Liga)",
+     "local": "F",
+     "placar": "4-0",
+     "sequencia": "1-0 26', 2-0 49', 3-0 55', 4-0 90'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Brighton",
+     "local": "F",
+     "placar": "1-2",
+     "sequencia": "0-1 21', 0-2 61', 1-2 72'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-06",
+     "adversario": "Fulham",
+     "local": "C",
+     "placar": "2-2",
+     "sequencia": "1-0 19', 1-1 22', 2-1 68', 2-2 82'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-02",
+     "adversario": "Aston Villa",
+     "local": "F",
+     "placar": "1-2",
+     "sequencia": "1-0 7', 1-1 60', 1-2 75'",
+     "pa": false,
+     "dg": false
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-20",
+     "adversario": "Crystal Palace",
+     "local": "C",
+     "placar": "2-2",
+     "sequencia": "0-1 18', 0-2 45+3', 1-2 54', 2-2 90+5'",
+     "pa": true,
+     "dg": true
+    },
+    {
+     "data": "2026-12-16",
+     "adversario": "Crystal Palace (Copa da Liga)",
+     "local": "F",
+     "placar": "0-1",
+     "sequencia": "0-1 42'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Nottingham Forest",
+     "local": "C",
+     "placar": "2-2",
+     "sequencia": "1-0 4', 1-1 45+2', 1-2 52', 2-2 61'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-10",
+     "adversario": "Milan (Liga Europa)",
+     "local": "F",
+     "placar": "0-3",
+     "sequencia": "0-1 12', 0-2 34', 0-3 38'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-06",
+     "adversario": "Newcastle",
+     "local": "F",
+     "placar": "1-0",
+     "sequencia": "1-0 45+5'",
+     "pa": false,
+     "dg": false
+    }
+   ],
+   "confrontos": [
+    {
+     "data": "",
+     "jogo": "Everton 1-3 Sunderland (2025/26)",
+     "sequencia": "1-0 43', 1-1 59', 1-2 81', 1-3 90+1'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2025-11-03",
+     "jogo": "Sunderland 1-1 Everton",
+     "sequencia": "0-1 15', 1-1 46'",
+     "pa": false,
+     "dg": false
+    }
+   ]
   },
   {
    "id": "pl-tot-bou-2612",
@@ -154,17 +1181,128 @@
    "visitante": "Bournemouth",
    "favorito": "Tottenham",
    "odd_favorito": null,
-   "nota": 25,
+   "nota": 40,
    "nivel": "Fraco",
-   "abre2": "O Tottenham joga em casa.",
-   "reacao": "Pouca: os jogos do Spurs têm poucos gols.",
-   "contra": "O Spurs teve 6 jogos sem sofrer gol e 6 sem marcar: o perfil é o oposto do duplo green."
+   "abre2": "O Bournemouth levou 4-1 do Arsenal e 0-2 do Hull em casa.",
+   "reacao": "O Bournemouth marca: buscou 0-4 → 2-4 com o Liverpool e 1-1 → 2-1 contra o Plzeň.",
+   "contra": "O Tottenham não ganha há 4 jogos, faz 2,2 gols por jogo, e os 2 últimos confrontos foram 1-0.",
+   "resumo_historico": "Tottenham: 2 PA e 0 DG nos últimos 5. Bournemouth: 3 PA e 0 DG. Confrontos: 0 PA e 0 DG nos últimos 2.",
+   "recentes_mandante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Liverpool",
+     "local": "F",
+     "placar": "1-2",
+     "sequencia": "0-1 37', 1-1 55', 1-2 83'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-14",
+     "adversario": "Hull City",
+     "local": "F",
+     "placar": "0-2",
+     "sequencia": "0-1 10', 0-2 21'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-06",
+     "adversario": "Arsenal",
+     "local": "C",
+     "placar": "1-1",
+     "sequencia": "1-0 37', 1-1 74'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-03",
+     "adversario": "Fulham",
+     "local": "C",
+     "placar": "1-1",
+     "sequencia": "0-1 21', 1-1 60'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-11-29",
+     "adversario": "Sunderland",
+     "local": "F",
+     "placar": "2-0",
+     "sequencia": "1-0 35', 2-0 70'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "recentes_visitante": [
+    {
+     "data": "2026-12-19",
+     "adversario": "Coventry",
+     "local": "C",
+     "placar": "1-1",
+     "sequencia": "1-0 45+1', 1-1 89'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-16",
+     "adversario": "Liverpool (Copa da Liga)",
+     "local": "F",
+     "placar": "2-4",
+     "sequencia": "0-1 36', 0-2 40', 0-3 50', 0-4 58', 1-4 62', 2-4 73'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-13",
+     "adversario": "Arsenal",
+     "local": "F",
+     "placar": "1-4",
+     "sequencia": "0-1 9', 1-1 32', 1-2 52', 1-3 56', 1-4 75'",
+     "pa": true,
+     "dg": false
+    },
+    {
+     "data": "2026-12-10",
+     "adversario": "Viktoria Plzeň (Liga Europa)",
+     "local": "C",
+     "placar": "2-3",
+     "sequencia": "1-0 7', 1-1 17', 2-1 40', 2-2 46', 2-3 66'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2026-12-05",
+     "adversario": "Hull City",
+     "local": "C",
+     "placar": "0-2",
+     "sequencia": "0-1 29', 0-2 67'",
+     "pa": true,
+     "dg": false
+    }
+   ],
+   "confrontos": [
+    {
+     "data": "2025-08-30",
+     "jogo": "Tottenham 0-1 Bournemouth",
+     "sequencia": "0-1 5'",
+     "pa": false,
+     "dg": false
+    },
+    {
+     "data": "2024-12-05",
+     "jogo": "Bournemouth 1-0 Tottenham",
+     "sequencia": "1-0 17'",
+     "pa": false,
+     "dg": false
+    }
+   ]
   }
  ],
  "meta": [
   {
    "label": "Semana",
-   "value": "23 a 29 de dezembro de 2026"
+   "value": "23 a 27 de dezembro de 2026"
   },
   {
    "label": "Ligas",
@@ -176,12 +1314,11 @@
   },
   {
    "label": "Como a nota é feita",
-   "value": "Nota de 0 a 100 dada pelo Claude a partir de prévias, odds e resultados recentes publicados na internet. Pesa três coisas: (1) o favorito tem força para abrir 2 gols, de preferência com odd entre 1.40 e 2.10; (2) o adversário faz gols e já reagiu em jogos recentes; (3) histórico recente de vantagens cedidas e jogos com muitos gols."
+   "value": "Nota de 0 a 100 dada pelo Claude. Maior peso: histórico de PA (alguém abriu 2 gols) e DG (abriu 2 e terminou empatado) nos últimos jogos dos dois times e nos confrontos diretos. Depois: força do favorito para abrir 2 gols e reação do adversário."
   },
   {
    "label": "Fontes",
-   "value": "Sporting Life, Cloudbet, Squawka, TipManTips (odds bet365 de 22/12), GoalIQ e Just Arsenal."
+   "value": "Páginas de temporada 2026–27 na Wikipedia (sequência dos gols), prévias de Squawka, Sporting Life, Betfair, OG.com, Opta/The Analyst e Spurs Web."
   }
- ],
- "atualizado_em": "2026-12-23T11:38:56Z"
+ ]
 }

@@ -60,6 +60,7 @@ h2 { font-size: 18px; font-weight: 600; margin: 8px 0 12px; }
 .chip { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid currentColor; vertical-align: 1px; }
 .chip.pa { color: var(--warn); }
 .chip.dg { color: var(--ok); }
+.chip.rc { color: var(--good); }
 .empty { color: var(--muted); padding: 18px; border: 1px dashed var(--line); border-radius: var(--radius); }
 details { margin-top: 24px; }
 summary { cursor: pointer; font-weight: 600; }
@@ -106,7 +107,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 <div id="intro" role="img" aria-label="Radar procurando jogos nas 5 grandes ligas"><canvas id="radar" width="1120" height="1120"></canvas><div class="cap" id="cap">Varrendo as 5 grandes ligas…</div><div id="load" aria-hidden="true"><div class="ld"><div class="ld-t">Analisando os jogos</div><div class="ld-pct" id="ldpct">0%</div><div class="ld-bar"><div class="ld-fill" id="ldfill"></div></div><ul class="ld-steps" id="ldsteps"><li>Puxando os últimos 5 jogos de cada time</li><li>Conferindo os confrontos diretos</li><li>Contando PA e DG na sequência dos gols</li><li>Calculando as notas e o ranking</li></ul><div class="ld-tick" id="ldtick"></div><div class="ld-done" id="lddone">Análise pronta</div></div></div><div class="skip">toque para pular</div></div>
 <div class="wrap">
   <h1>Radar Duplo Green</h1>
-  <p class="lede">Os jogos da semana nas 5 grandes ligas com mais cara de "favorito abre 2 gols e o adversário busca o empate". Destaque agora: <b id="top">—</b>.</p>
+  <p class="lede">Os jogos da semana nas 5 grandes ligas com mais cara de "um time abre 2 gols e o outro busca o empate ou a virada". Destaque agora: <b id="top">—</b>.</p>
   <p class="upd" id="upd">Carregando…</p>
 
   <div class="bar">
@@ -120,7 +121,8 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     </div>
     <div class="keys">
       <span class="key"><span class="chip pa" style="margin:0">PA</span>alguém abriu 2 gols</span>
-      <span class="key"><span class="chip dg" style="margin:0">DG</span>abriu 2 e terminou empatado</span>
+      <span class="key"><span class="chip dg" style="margin:0">DG</span>abriu 2 e cedeu empate ou virada</span>
+      <span class="key"><span class="chip rc" style="margin:0">reagiu</span>quem estava 2 atrás marcou depois</span>
     </div>
   </div>
 
@@ -131,9 +133,9 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     <summary>Como o radar escolhe os jogos</summary>
     <p>Todo dia de manhã o Claude pesquisa os jogos dos próximos 7 dias da Premier League, LaLiga, Serie A, Bundesliga e Ligue 1 e dá uma nota de 0 a 100 para cada um. A nota pesa, nesta ordem:</p>
     <ul>
-      <li><strong>Histórico de PA e DG</strong> (maior peso): os últimos jogos de cada time e os confrontos diretos, com a sequência dos gols. Conta quantas vezes alguém abriu 2 gols (PA) e quantas vezes isso terminou empatado (DG), além de jogos movimentados e empates no fim.</li>
-      <li><strong>O favorito consegue abrir 2 gols?</strong> Ataque forte e adversário frágil atrás.</li>
-      <li><strong>O adversário consegue reagir?</strong> Faz gols, joga em casa, já buscou placares.</li>
+      <li><strong>Histórico de PA, DG e reações</strong> (maior peso): os últimos jogos de cada time e os confrontos diretos, com a sequência dos gols. Conta quantas vezes alguém abriu 2 gols (PA), quantas vezes quem abriu cedeu o empate ou a virada (DG) e quantas vezes quem estava 2 atrás ainda marcou (reagiu).</li>
+      <li><strong>Alguém consegue abrir 2?</strong> Vale para qualquer um dos dois times, não só o favorito.</li>
+      <li><strong>Quem ficar atrás consegue reagir?</strong> Faz gols, joga em casa, já buscou placares.</li>
     </ul>
     <p>As notas são estimativas a partir de informações publicadas. Não são garantia: o cenário completo é raro até nos melhores jogos. Confira escalações e a regra de pagamento antecipado da sua casa antes de entrar.</p>
   </details>
@@ -331,7 +333,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
       if (odd) { fav.append(document.createTextNode(' · odd '), el('b', null, odd.toFixed(2))); }
 
       var why = el('dl', 'why');
-      [['Por que pode abrir 2', 'abre2', ''], ['Por que pode reagir', 'reacao', ''], ['Contra', 'contra', 'against']].forEach(function (x) {
+      [['Quem pode abrir 2', 'abre2', ''], ['Quem pode reagir', 'reacao', ''], ['Contra', 'contra', 'against']].forEach(function (x) {
         var d = el('div'); d.append(el('dt', null, x[0]), el('dd', x[2], g[x[1]] || '—')); why.append(d);
       });
 
@@ -356,6 +358,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
             row.append(el('span', null, when + txt));
             if (yes(it.pa)) row.append(el('span', 'chip pa', 'PA'));
             if (yes(it.dg)) row.append(el('span', 'chip dg', 'DG'));
+            else if (yes(it.reacao)) row.append(el('span', 'chip rc', 'reagiu'));
             if (it.sequencia) row.append(el('span', 'seq', it.sequencia));
             ul.append(row);
           });

@@ -169,7 +169,12 @@
      "pa": false,
      "dg": false
     }
-   ]
+   ],
+   "contexto": "Jogo de quem precisa muito contra quem não pode tropeçar. O Palace é 18º (12 pts), entre os 3 últimos e só 1 ponto acima do lanterna: em casa, vai pra cima mesmo perdendo. O Arsenal é líder (37), 6 pontos à frente do City, e quer manter a distância: se abrir 2, tende a administrar, e é aí que a reação aparece.",
+   "pos_mandante": 18,
+   "pts_mandante": 12,
+   "pos_visitante": 1,
+   "pts_visitante": 37
   },
   {
    "id": "pl-new-mci-2612",
@@ -339,7 +344,12 @@
      "pa": true,
      "dg": false
     }
-   ]
+   ],
+   "contexto": "O City é 2º (31) e está 6 pontos atrás do Arsenal: precisa ganhar para não deixar o líder fugir. O Newcastle é 8º (25), a 2 pontos do 5º lugar, e briga por vaga europeia. Os dois precisam do resultado, então ninguém se contenta com o empate.",
+   "pos_mandante": 8,
+   "pts_mandante": 25,
+   "pos_visitante": 2,
+   "pts_visitante": 31
   },
   {
    "id": "pl-mun-nfo-2712",
@@ -509,7 +519,12 @@
      "pa": false,
      "dg": false
     }
-   ]
+   ],
+   "contexto": "O United é o lanterna (20º, 11 pts) e joga em casa com obrigação de vencer: perdendo, vai se lançar todo para frente. O Forest é 13º (18) e está 6 pontos acima da zona de baixo, mais tranquilo. Time desesperado atrás no placar é exatamente o perfil da reação.",
+   "pos_mandante": 20,
+   "pts_mandante": 11,
+   "pos_visitante": 13,
+   "pts_visitante": 18
   },
   {
    "id": "pl-hul-liv-2612",
@@ -672,7 +687,12 @@
      "pa": true,
      "dg": false
     }
-   ]
+   ],
+   "contexto": "O Liverpool é 4º (29) e defende o G4, com o Leeds 2 pontos atrás. O Hull, que subiu nesta temporada, é a surpresa: 9º (24), a 3 pontos do 5º, e invicto em casa. O Hull não tem pressão; o Liverpool tem.",
+   "pos_mandante": 9,
+   "pts_mandante": 24,
+   "pos_visitante": 4,
+   "pts_visitante": 29
   },
   {
    "id": "pl-eve-sun-2612",
@@ -828,7 +848,12 @@
      "pa": false,
      "dg": false
     }
-   ]
+   ],
+   "contexto": "Duelo da parte de baixo. O Everton é 14º (18) e o Sunderland 16º (14), só 2 pontos acima do Palace (18º). O Sunderland precisa pontuar para não entrar na zona; o Everton quer abrir distância. Jogo tenso: quem ficar atrás dificilmente aceita a derrota.",
+   "pos_mandante": 14,
+   "pts_mandante": 18,
+   "pos_visitante": 16,
+   "pts_visitante": 14
   },
   {
    "id": "pl-cov-che-2712",
@@ -969,7 +994,12 @@
      "reacao": true
     }
    ],
-   "confrontos": []
+   "confrontos": [],
+   "contexto": "O Chelsea é 10º (23), a 4 pontos do 5º lugar, e precisa vencer para voltar à briga europeia. O Coventry é 15º (16), 4 pontos acima da zona de baixo, e em casa precisa de pontos. Pressão dos dois lados.",
+   "pos_mandante": 15,
+   "pts_mandante": 16,
+   "pos_visitante": 10,
+   "pts_visitante": 23
   },
   {
    "id": "pl-ful-bha-2612",
@@ -1118,7 +1148,12 @@
      "pa": false,
      "dg": false
     }
-   ]
+   ],
+   "contexto": "O Fulham é 17º (13), só 1 ponto acima da zona de baixo, e não ganha desde outubro: precisa pontuar. O Brighton é 3º (30), 1 ponto atrás do City, e quer o G2. O Fulham tem necessidade, mas falta gol para reagir.",
+   "pos_mandante": 17,
+   "pts_mandante": 13,
+   "pos_visitante": 3,
+   "pts_visitante": 30
   },
   {
    "id": "pl-avl-lee-2612",
@@ -1274,7 +1309,12 @@
      "pa": false,
      "dg": false
     }
-   ]
+   ],
+   "contexto": "Confronto direto pela parte de cima. O Leeds é 5º (27) e a Villa 7º (25): quem vencer fica com a vaga europeia. Jogo grande e equilibrado, que tende a ser mais estudado.",
+   "pos_mandante": 7,
+   "pts_mandante": 25,
+   "pos_visitante": 5,
+   "pts_visitante": 27
   },
   {
    "id": "pl-ips-bre-2612",
@@ -1430,7 +1470,12 @@
      "pa": false,
      "dg": false
     }
-   ]
+   ],
+   "contexto": "O Ipswich é 19º (12), entre os 3 últimos, e precisa de pontos em casa. O Brentford é 6º (25), a 2 pontos do 5º lugar. O Ipswich tem necessidade, mas não marcou nos últimos 2 jogos.",
+   "pos_mandante": 19,
+   "pts_mandante": 12,
+   "pos_visitante": 6,
+   "pts_visitante": 25
   },
   {
    "id": "pl-tot-bou-2612",
@@ -1586,7 +1631,12 @@
      "pa": false,
      "dg": false
     }
-   ]
+   ],
+   "contexto": "Jogo de meio de tabela sem urgência. O Bournemouth é 11º (23) e o Tottenham 12º (20): nenhum está perto da zona de baixo nem da Europa. Sem pressão de tabela, a tendência é jogo mais morno, o que reforça a nota baixa.",
+   "pos_mandante": 12,
+   "pts_mandante": 20,
+   "pos_visitante": 11,
+   "pts_visitante": 23
   }
  ],
  "meta": [
@@ -1609,6 +1659,10 @@
   {
    "label": "Fontes",
    "value": "Páginas de temporada 2026–27 na Wikipedia (sequência dos gols), prévias de Squawka, Sporting Life, Betfair, OG.com, Opta/The Analyst e Spurs Web."
+  },
+  {
+   "label": "Tabela",
+   "value": "Posições e pontos da Premier League até 21/12/2026 (Wikipedia)."
   }
  ]
 }

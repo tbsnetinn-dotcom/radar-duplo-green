@@ -134,6 +134,14 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 .full section { margin: 0 0 12px; }
 .full h4 { margin: 0 0 3px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .full p { margin: 0; line-height: 1.5; color: var(--fg); max-width: none; }
+.days { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; -webkit-overflow-scrolling: touch; }
+.days button { font: inherit; font-size: 14px; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; white-space: nowrap; cursor: pointer; flex: none; }
+.days button small { color: var(--muted); margin-left: 4px; }
+.days button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.days button[aria-pressed="true"] small { color: inherit; opacity: .7; }
+.pos { font-size: 12px; font-weight: 500; color: var(--muted); }
+.ctx { border-left: 3px solid var(--good); background: color-mix(in srgb, var(--good) 8%, transparent); border-radius: 0 8px 8px 0; padding: 8px 12px; line-height: 1.5; }
+.ctx b { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
 </style>
 </head>
 <body>
@@ -159,7 +167,8 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     </div>
   </div>
 
-  <h2>Ranking da semana</h2>
+  <h2 id="rk-title">Ranking da semana</h2>
+  <div class="days" id="days" role="group" aria-label="Escolher o dia"></div>
   <ol class="list" id="cards"></ol>
 
   <details>
@@ -361,18 +370,20 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
   }
   function render() {
     var box = document.getElementById('cards');
-    var rows = state.rows.filter(function (r) { return !state.liga || r.liga === state.liga; });
+    var rows = state.rows.filter(function (r) { return (!state.liga || r.liga === state.liga) && (!state.dia || r.data === state.dia); });
+    document.getElementById('rk-title').textContent = state.dia ? 'Melhores jogos de ' + fmtDate(state.dia, '') : 'Ranking da semana';
     box.replaceChildren();
-    if (!rows.length) { box.append(el('li', 'empty', 'Nenhum jogo das 5 grandes ligas nos próximos 7 dias.')); return; }
-    rows.forEach(function (g) {
+    if (!rows.length) { box.append(el('li', 'empty', 'Nenhum jogo nesse filtro.')); return; }
+    rows.forEach(function (g, idx) {
       var li = el('li', 'card');
       var c = color(g.nivel);
 
       var head = el('div', 'head');
-      head.append(el('div', 'rank', '#' + g.rank));
+      head.append(el('div', 'rank', '#' + (idx + 1)));
       var match = el('div');
       var teams = el('div', 'teams');
-      teams.append(el('span', null, g.mandante), document.createTextNode(' '), el('span', 'vs', 'x'), document.createTextNode(' '), el('span', null, g.visitante));
+      function tm(n, p) { var sp = el('span', null, n); if (p) sp.append(document.createTextNode(' '), el('span', 'pos', p + 'º')); return sp; }
+      teams.append(tm(g.mandante, g.pos_mandante), document.createTextNode(' '), el('span', 'vs', 'x'), document.createTextNode(' '), tm(g.visitante, g.pos_visitante));
       match.append(teams, el('div', 'meta', g.liga + ' · ' + fmtDate(g.data, g.hora)));
       var score = el('div', 'score');
       score.append(el('span', 'num', String(g.nota)), el('span', 'of', ' /100'));
@@ -396,6 +407,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 
       li.append(head, track, fav);
       if (g.veredito) li.append(el('div', 'verdict', g.veredito));
+      if (g.contexto) { var cx = el('div', 'ctx'); cx.append(el('b', null, 'Quem precisa de quê'), document.createTextNode(g.contexto)); li.append(cx); }
       li.append(why);
       var an = list(g.analise);
       if (an.length) {
@@ -480,6 +492,23 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
       var sel = document.getElementById('liga');
       Array.from(new Set(state.rows.map(function (r) { return r.liga; }))).forEach(function (l) { sel.append(new Option(l, l)); });
       sel.onchange = function () { state.liga = sel.value; render(); };
+      var dias = Array.from(new Set(state.rows.map(function (r) { return r.data; }).filter(Boolean))).sort();
+      var hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+      var futuros = dias.filter(function (x) { return x >= hoje; });
+      state.dia = dias.length > 1 ? (futuros[0] || '') : '';
+      var dbox = document.getElementById('days');
+      function drawDays() {
+        dbox.replaceChildren();
+        [''].concat(dias).forEach(function (x) {
+          var n = state.rows.filter(function (r) { return !x || r.data === x; }).length;
+          var b = el('button', null, x ? (x === hoje ? 'Hoje' : fmtDate(x, '')) : 'Semana toda');
+          b.type = 'button'; b.append(el('small', null, n + (n === 1 ? ' jogo' : ' jogos')));
+          b.setAttribute('aria-pressed', String(state.dia === x));
+          b.onclick = function () { state.dia = x; drawDays(); render(); };
+          dbox.append(b);
+        });
+      }
+      if (dias.length > 1) drawDays();
       render();
       if (window.rdgIntroData) window.rdgIntroData(state.rows);
     })

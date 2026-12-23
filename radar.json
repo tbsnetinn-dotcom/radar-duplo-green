@@ -1,0 +1,187 @@
+{
+ "rows": [
+  {
+   "id": "pl-new-mci-2612",
+   "rank": 1,
+   "liga": "Premier League",
+   "data": "2026-12-26",
+   "hora": "17:00",
+   "mandante": "Newcastle",
+   "visitante": "Manchester City",
+   "favorito": "Manchester City",
+   "odd_favorito": 1.78,
+   "nota": 82,
+   "nivel": "Forte",
+   "abre2": "O City tem elenco para abrir 2 gols, e o Newcastle joga aberto em casa, o que dá espaço para contra-ataque.",
+   "reacao": "O Newcastle é o time em melhor fase da liga (13 pontos nos últimos 6 jogos) e o City venceu só 4 dos últimos 14. Os palpites de 'ambos marcam' apontam esse jogo.",
+   "contra": "Favorito sem odd baixa (1.78): abrir 2 gols de vantagem não é garantido."
+  },
+  {
+   "id": "pl-cry-ars-2712",
+   "rank": 2,
+   "liga": "Premier League",
+   "data": "2026-12-27",
+   "hora": "16:00",
+   "mandante": "Crystal Palace",
+   "visitante": "Arsenal",
+   "favorito": "Arsenal",
+   "odd_favorito": null,
+   "nota": 74,
+   "nivel": "Forte",
+   "abre2": "O Arsenal é favorito claro (cerca de 61% nos modelos) e fez 4-1 no Bournemouth e 3-2 no United recentemente.",
+   "reacao": "O Arsenal vem cedendo empates: 2-2 com o City, 1-1 com o Brentford e 1-1 com o Tottenham nos últimos jogos.",
+   "contra": "Os modelos preveem 1-0 Arsenal: jogo pode ser mais travado do que o ideal. Odd ainda não confirmada."
+  },
+  {
+   "id": "pl-ful-bha-2612",
+   "rank": 3,
+   "liga": "Premier League",
+   "data": "2026-12-26",
+   "hora": "12:00",
+   "mandante": "Fulham",
+   "visitante": "Brighton",
+   "favorito": "Brighton",
+   "odd_favorito": 1.85,
+   "nota": 70,
+   "nivel": "Bom",
+   "abre2": "O Brighton é a surpresa da temporada (3º colocado) e chega como favorito fora de casa.",
+   "reacao": "O Brighton já abriu 2-0 e cedeu o empate contra o Monaco na Conference League neste mês. O Fulham em casa, brigando contra o rebaixamento, vai precisar reagir.",
+   "contra": "A defesa do Brighton é sólida na maioria dos jogos; o caso do Monaco pode ter sido exceção."
+  },
+  {
+   "id": "pl-hul-liv-2612",
+   "rank": 4,
+   "liga": "Premier League",
+   "data": "2026-12-26",
+   "hora": "14:30",
+   "mandante": "Hull City",
+   "visitante": "Liverpool",
+   "favorito": "Liverpool",
+   "odd_favorito": 1.56,
+   "nota": 66,
+   "nivel": "Bom",
+   "abre2": "O Liverpool é o favorito mais forte do dia (1.56) e tem ataque para abrir 2 gols fora de casa.",
+   "reacao": "O Hull era invicto em casa até meados de dezembro e joga com a torcida empurrando.",
+   "contra": "O Hull joga fechado (5-4-1); a reação depende de bola parada e contra-ataque."
+  },
+  {
+   "id": "pl-ips-bre-2612",
+   "rank": 5,
+   "liga": "Premier League",
+   "data": "2026-12-26",
+   "hora": "12:00",
+   "mandante": "Ipswich",
+   "visitante": "Brentford",
+   "favorito": "Brentford",
+   "odd_favorito": 1.67,
+   "nota": 58,
+   "nivel": "Bom",
+   "abre2": "O Brentford é favorito fora (1.67) e fez 4-0 no Manchester United recentemente.",
+   "reacao": "O Ipswich em casa tende a se lançar ao ataque se sair atrás.",
+   "contra": "Encontrei pouca informação de forma recente do Ipswich: leitura menos segura."
+  },
+  {
+   "id": "pl-avl-lee-2612",
+   "rank": 6,
+   "liga": "Premier League",
+   "data": "2026-12-26",
+   "hora": "09:30",
+   "mandante": "Aston Villa",
+   "visitante": "Leeds",
+   "favorito": "Aston Villa",
+   "odd_favorito": 2.15,
+   "nota": 52,
+   "nivel": "Médio",
+   "abre2": "O Villa é favorito leve em casa; o Leeds fez 3-0 no Coventry, então os dois lados podem abrir vantagem.",
+   "reacao": "Jogo equilibrado, com palpites de 2-1: quem sair atrás tem nível para buscar.",
+   "contra": "Sem favorito claro (2.15): abrir 2 gols de vantagem é menos provável."
+  },
+  {
+   "id": "pl-cov-che-2712",
+   "rank": 7,
+   "liga": "Premier League",
+   "data": "2026-12-27",
+   "hora": "11:00",
+   "mandante": "Coventry",
+   "visitante": "Chelsea",
+   "favorito": "Chelsea",
+   "odd_favorito": null,
+   "nota": 45,
+   "nivel": "Médio",
+   "abre2": "O Chelsea é favorito na maioria dos modelos (cerca de 51%), e o Coventry levou 3-0 do Leeds.",
+   "reacao": "Alguns modelos dão o Coventry até como favorito em casa: há capacidade de reação.",
+   "contra": "Modelos totalmente divididos e previsão de 1-0: pouca convicção."
+  },
+  {
+   "id": "pl-eve-sun-2612",
+   "rank": 8,
+   "liga": "Premier League",
+   "data": "2026-12-26",
+   "hora": "12:00",
+   "mandante": "Everton",
+   "visitante": "Sunderland",
+   "favorito": "Everton",
+   "odd_favorito": 1.83,
+   "nota": 40,
+   "nivel": "Fraco",
+   "abre2": "O Everton é favorito em casa (1.83).",
+   "reacao": "O Sunderland pode buscar, mas os palpites apontam 1-1, jogo de poucos gols.",
+   "contra": "Perfil de jogo travado: o cenário de 2 gols de vantagem é improvável."
+  },
+  {
+   "id": "pl-mun-nfo-2712",
+   "rank": 9,
+   "liga": "Premier League",
+   "data": "2026-12-27",
+   "hora": "13:30",
+   "mandante": "Manchester United",
+   "visitante": "Nottingham Forest",
+   "favorito": "Manchester United",
+   "odd_favorito": null,
+   "nota": 35,
+   "nivel": "Fraco",
+   "abre2": "O United é favorito leve mesmo sendo lanterna.",
+   "reacao": "O Forest pode reagir contra um United frágil (levou 4-0 do Brentford).",
+   "contra": "Um time na lanterna dificilmente abre 2 gols; modelos preveem 1-0."
+  },
+  {
+   "id": "pl-tot-bou-2612",
+   "rank": 10,
+   "liga": "Premier League",
+   "data": "2026-12-26",
+   "hora": "12:00",
+   "mandante": "Tottenham",
+   "visitante": "Bournemouth",
+   "favorito": "Tottenham",
+   "odd_favorito": null,
+   "nota": 25,
+   "nivel": "Fraco",
+   "abre2": "O Tottenham joga em casa.",
+   "reacao": "Pouca: os jogos do Spurs têm poucos gols.",
+   "contra": "O Spurs teve 6 jogos sem sofrer gol e 6 sem marcar: o perfil é o oposto do duplo green."
+  }
+ ],
+ "meta": [
+  {
+   "label": "Semana",
+   "value": "23 a 29 de dezembro de 2026"
+  },
+  {
+   "label": "Ligas",
+   "value": "Só a Premier League joga nesta semana. LaLiga, Serie A, Bundesliga e Ligue 1 estão em pausa de fim de ano e voltam no início de janeiro."
+  },
+  {
+   "label": "Horários",
+   "value": "Horário de Brasília"
+  },
+  {
+   "label": "Como a nota é feita",
+   "value": "Nota de 0 a 100 dada pelo Claude a partir de prévias, odds e resultados recentes publicados na internet. Pesa três coisas: (1) o favorito tem força para abrir 2 gols, de preferência com odd entre 1.40 e 2.10; (2) o adversário faz gols e já reagiu em jogos recentes; (3) histórico recente de vantagens cedidas e jogos com muitos gols."
+  },
+  {
+   "label": "Fontes",
+   "value": "Sporting Life, Cloudbet, Squawka, TipManTips (odds bet365 de 22/12), GoalIQ e Just Arsenal."
+  }
+ ],
+ "atualizado_em": "2026-12-23T11:38:56Z"
+}

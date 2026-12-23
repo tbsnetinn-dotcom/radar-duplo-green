@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radar DG">
+<title>Radar Duplo Green</title>
+<style>
+:root {
+  --bg: #f6f6f4; --panel: #ffffff; --line: #e4e3df; --fg: #1b1b19; --muted: #6b6a66;
+  --ok: #1f8a4c; --warn: #b7791f; --good: #2f6fdb; --weak: #8a8984;
+  --radius: 12px; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --serif: Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1115; --panel: #171a20; --line: #2a2e36; --fg: #ecebe7; --muted: #9a9892; --ok: #3fbf74; --warn: #e0a640; --good: #6b9cf0; --weak: #8f8d87; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 0 0 6px; }
+.lede { color: var(--muted); margin: 0 0 4px; max-width: 62ch; line-height: 1.45; }
+.lede b { color: var(--fg); font-weight: 600; }
+.upd { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+.bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 16px; font-size: 13px; color: var(--muted); }
+select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.keys { display: flex; flex-wrap: wrap; gap: 12px; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+h2 { font-size: 18px; font-weight: 600; margin: 8px 0 12px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; }
+.card { min-width: 0; }
+.head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: start; }
+.rank { font-family: var(--serif); font-size: 20px; color: var(--muted); min-width: 2ch; }
+.teams { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.vs { color: var(--muted); font-weight: 400; margin: 0 6px; }
+.meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.score { text-align: right; white-space: nowrap; }
+.num { font-family: var(--serif); font-size: 30px; line-height: 1; }
+.of { font-size: 12px; color: var(--muted); }
+.badge { display: table; margin: 4px 0 0 auto; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.fill { height: 100%; border-radius: 3px; }
+.fav { font-size: 13px; color: var(--muted); }
+.fav b { color: var(--fg); }
+.why { display: grid; gap: 6px; margin: 0; }
+.why dt { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.why dd { margin: 0; line-height: 1.45; }
+.why dd.against { color: var(--muted); }
+.hist { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 10px; }
+.hsum { line-height: 1.45; }
+.hcols { display: grid; gap: 14px; }
+.hcol h3 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 4px; }
+.hcol ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hcol li { font-size: 13px; line-height: 1.4; }
+.seq { display: block; color: var(--muted); }
+.chip { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid currentColor; vertical-align: 1px; }
+.chip.pa { color: var(--warn); }
+.chip.dg { color: var(--ok); }
+.empty { color: var(--muted); padding: 18px; border: 1px dashed var(--line); border-radius: var(--radius); }
+details { margin-top: 24px; }
+summary { cursor: pointer; font-weight: 600; }
+details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; }
+@media (min-width: 760px) {
+  .why { grid-template-columns: repeat(3, 1fr); column-gap: 20px; }
+  .hcols { grid-template-columns: repeat(3, 1fr); column-gap: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Radar Duplo Green</h1>
+  <p class="lede">Os jogos da semana nas 5 grandes ligas com mais cara de "favorito abre 2 gols e o adversário busca o empate". Destaque agora: <b id="top">—</b>.</p>
+  <p class="upd" id="upd">Carregando…</p>
+
+  <div class="bar">
+    <label>Liga <select id="liga" aria-label="Filtrar por liga"><option value="">Todas as ligas</option></select></label>
+    <div class="keys">
+      <span class="key"><span class="dot" style="background:var(--ok)"></span>Forte</span>
+      <span class="key"><span class="dot" style="background:var(--good)"></span>Bom</span>
+      <span class="key"><span class="dot" style="background:var(--warn)"></span>Médio</span>
+      <span class="key"><span class="dot" style="background:var(--weak)"></span>Fraco</span>
+    </div>
+    <div class="keys">
+      <span class="key"><span class="chip pa" style="margin:0">PA</span>alguém abriu 2 gols</span>
+      <span class="key"><span class="chip dg" style="margin:0">DG</span>abriu 2 e terminou empatado</span>
+    </div>
+  </div>
+
+  <h2>Ranking da semana</h2>
+  <ol class="list" id="cards"></ol>
+
+  <details>
+    <summary>Como o radar escolhe os jogos</summary>
+    <p>Todo dia de manhã o Claude pesquisa os jogos dos próximos 7 dias da Premier League, LaLiga, Serie A, Bundesliga e Ligue 1 e dá uma nota de 0 a 100 para cada um. A nota pesa, nesta ordem:</p>
+    <ul>
+      <li><strong>Histórico de PA e DG</strong> (maior peso): os últimos jogos de cada time e os confrontos diretos, com a sequência dos gols. Conta quantas vezes alguém abriu 2 gols (PA) e quantas vezes isso terminou empatado (DG), além de jogos movimentados e empates no fim.</li>
+      <li><strong>O favorito consegue abrir 2 gols?</strong> Ataque forte e adversário frágil atrás.</li>
+      <li><strong>O adversário consegue reagir?</strong> Faz gols, joga em casa, já buscou placares.</li>
+    </ul>
+    <p>As notas são estimativas a partir de informações publicadas. Não são garantia: o cenário completo é raro até nos melhores jogos. Confira escalações e a regra de pagamento antecipado da sua casa antes de entrar.</p>
+  </details>
+</div>
+
+<script>
+(function () {
+  var state = { rows: [], liga: '' };
+  var COLORS = { 'Forte': 'var(--ok)', 'Bom': 'var(--good)', 'Médio': 'var(--warn)' };
+  function color(n) { return COLORS[n] || 'var(--weak)'; }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function list(v) { if (Array.isArray(v)) return v; if (typeof v === 'string' && v.trim().charAt(0) === '[') { try { var p = JSON.parse(v); return Array.isArray(p) ? p : []; } catch (e) {} } return []; }
+  function yes(v) { return v === true || v === 'true' || v === 1; }
+  function fmtDate(iso, hora) {
+    if (!iso) return hora || '';
+    var d = new Date(iso + 'T12:00:00Z');
+    if (isNaN(d)) return [iso, hora].filter(Boolean).join(' · ');
+    var dias = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    return dias[d.getUTCDay()] + ' ' + String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + (hora ? ' · ' + hora : '');
+  }
+
+  function render() {
+    var box = document.getElementById('cards');
+    var rows = state.rows.filter(function (r) { return !state.liga || r.liga === state.liga; });
+    box.replaceChildren();
+    if (!rows.length) { box.append(el('li', 'empty', 'Nenhum jogo das 5 grandes ligas nos próximos 7 dias.')); return; }
+    rows.forEach(function (g) {
+      var li = el('li', 'card');
+      var c = color(g.nivel);
+
+      var head = el('div', 'head');
+      head.append(el('div', 'rank', '#' + g.rank));
+      var match = el('div');
+      var teams = el('div', 'teams');
+      teams.append(el('span', null, g.mandante), el('span', 'vs', 'x'), el('span', null, g.visitante));
+      match.append(teams, el('div', 'meta', g.liga + ' · ' + fmtDate(g.data, g.hora)));
+      var score = el('div', 'score');
+      score.append(el('span', 'num', String(g.nota)), el('span', 'of', ' /100'));
+      var badge = el('div', 'badge', g.nivel || ''); badge.style.color = c;
+      score.append(badge);
+      head.append(match, score);
+
+      var track = el('div', 'track'); track.setAttribute('role', 'img'); track.setAttribute('aria-label', 'Nota ' + g.nota + ' de 100');
+      var fill = el('div', 'fill'); fill.style.width = Math.max(0, Math.min(100, +g.nota || 0)) + '%'; fill.style.background = c;
+      track.append(fill);
+
+      var fav = el('div', 'fav');
+      fav.append(document.createTextNode('Favorito: '), el('b', null, g.favorito || '—'));
+      var odd = (g.odd_favorito == null || g.odd_favorito === '') ? null : Number(g.odd_favorito);
+      if (odd) { fav.append(document.createTextNode(' · odd '), el('b', null, odd.toFixed(2))); }
+
+      var why = el('dl', 'why');
+      [['Por que pode abrir 2', 'abre2', ''], ['Por que pode reagir', 'reacao', ''], ['Contra', 'contra', 'against']].forEach(function (x) {
+        var d = el('div'); d.append(el('dt', null, x[0]), el('dd', x[2], g[x[1]] || '—')); why.append(d);
+      });
+
+      li.append(head, track, fav, why);
+
+      var cols = [[g.mandante, 'recentes_mandante', 'Últimos jogos'], [g.visitante, 'recentes_visitante', 'Últimos jogos'], [null, 'confrontos', 'Confrontos diretos']];
+      var any = g.resumo_historico || cols.some(function (x) { return list(g[x[1]]).length; });
+      if (any) {
+        var hist = el('div', 'hist');
+        if (g.resumo_historico) hist.append(el('div', 'hsum', g.resumo_historico));
+        var wrap = el('div', 'hcols');
+        cols.forEach(function (x) {
+          var items = list(g[x[1]]);
+          var col = el('div', 'hcol');
+          col.append(el('h3', null, x[0] ? x[2] + ' · ' + x[0] : x[2]));
+          var ul = el('ul');
+          if (!items.length) ul.append(el('li', null, 'Sem dados.'));
+          items.forEach(function (it) {
+            var row = el('li');
+            var when = it.data ? fmtDate(it.data, '') + ' · ' : '';
+            var txt = it.jogo ? it.jogo : ((it.local === 'F' ? 'fora x ' : it.local === 'C' ? 'casa x ' : 'x ') + (it.adversario || '') + ' ' + (it.placar || ''));
+            row.append(el('span', null, when + txt));
+            if (yes(it.pa)) row.append(el('span', 'chip pa', 'PA'));
+            if (yes(it.dg)) row.append(el('span', 'chip dg', 'DG'));
+            if (it.sequencia) row.append(el('span', 'seq', it.sequencia));
+            ul.append(row);
+          });
+          col.append(ul); wrap.append(col);
+        });
+        hist.append(wrap);
+        li.append(hist);
+      }
+      box.append(li);
+    });
+  }
+
+  fetch('radar.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      state.rows = (d.rows || []).slice().sort(function (a, b) { return (+a.rank || 999) - (+b.rank || 999); });
+      if (state.rows.length) document.getElementById('top').textContent = state.rows[0].mandante + ' x ' + state.rows[0].visitante;
+      var upd = document.getElementById('upd');
+      if (d.atualizado_em) {
+        var t = new Date(d.atualizado_em);
+        upd.textContent = 'Atualizado em ' + t.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' (Brasília)';
+      } else { upd.textContent = ''; }
+      var sel = document.getElementById('liga');
+      Array.from(new Set(state.rows.map(function (r) { return r.liga; }))).forEach(function (l) { sel.append(new Option(l, l)); });
+      sel.onchange = function () { state.liga = sel.value; render(); };
+      render();
+    })
+    .catch(function () {
+      document.getElementById('upd').textContent = '';
+      document.getElementById('cards').replaceChildren(el('li', 'empty', 'Não foi possível carregar o radar agora. Tente recarregar a página.'));
+    });
+})();
+</script>
+</body>
+</html>

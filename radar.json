@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T14:45:21Z",
+ "atualizado_em": "2026-12-23T14:50:02Z",
  "rows": [
   {
    "id": "pl-cry-ars-2712",
@@ -17,6 +17,25 @@
    "reacao": "O Palace é o time mais DG da semana: cedeu 3-0 → 3-3 para a Villa e 2-0 → 2-2 para o Sunderland. O Arsenal deixou o United ir de 2-0 a 2-1 e de 3-1 a 3-2. Jogos dos dois com média de 3,6 gols.",
    "contra": "Os últimos 4 confrontos foram travados (1-0, 1-1, 2-2, 1-2), sem nenhum PA.",
    "resumo_historico": "Crystal Palace: 3 PA, 2 DG e 3 com reação nos últimos 5. Arsenal: 2 PA, 0 DG e 1 com reação. Confrontos: 0 PA e 0 DG nos últimos 4.",
+   "veredito": "Os dois vivem jogo louco; o único freio é o histórico travado entre eles.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Sim, e os dois conseguem. O Arsenal fez 2-0 no United e 4-1 no Bournemouth. O Palace abriu 3-0 na Villa e 2-0 no Sunderland, e já levou 38 gols em 16 jogos."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "Nos 3 PA recentes do Palace houve reação em todos, e 2 viraram DG (3-0 → 3-3 com a Villa, 2-0 → 2-2 com o Sunderland). O Arsenal deixou o United ir de 2-0 a 2-1 e de 3-1 a 3-2."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "Os 4 últimos foram travados (1-2, 1-1, 1-0, 2-2), sem nenhum PA. É o principal ponto contra."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O Arsenal perdeu só 1 jogo na temporada, mas não tem Saka. O Palace perdeu 5 de 7 em casa e tem uma lista longa de desfalques."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-19",
@@ -168,6 +187,25 @@
    "reacao": "O City cede gol no fim: 2-0 → 2-1 contra o Hull (86') e 3-3 com o Chelsea. O Newcastle deixou o United diminuir de 2-0 para 2-1. Barnes vive fase artilheira.",
    "contra": "Nos confrontos, quando alguém abriu 2 (0-2 na Copa da Liga, 4-0 em 2025) não houve reação.",
    "resumo_historico": "Newcastle: 3 PA, 0 DG e 1 com reação nos últimos 5. Manchester City: 2 PA, 0 DG e 1 com reação. Confrontos: 2 PA e 0 DG nos últimos 4.",
+   "veredito": "Jogo de muitos gols e os dois deixam o adversário diminuir; falta histórico de empate depois do 2.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Sim. O Newcastle tem 3 PA nos últimos 5 (4-1 em Brentford, 3-0 em Ipswich, 2-0 no United). O City fez 5-0 no Bradford e 2-0 no Hull, e seus jogos têm média de 3,8 gols."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "Um pouco. O United diminuiu de 0-2 para 1-2 no Newcastle, e o Hull fez o mesmo no City (86'). O City ainda empatou 3-3 com o Chelsea."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "2 PA nos últimos 4 (0-2 na Copa da Liga, 4-0 em 2025), sem reação nenhuma."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O Newcastle fez 12 pontos nos últimos 5 jogos, mas perdeu 0-1 em casa para o Sunderland. O City ganhou só 3 de 7 fora."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-19",
@@ -319,6 +357,25 @@
    "reacao": "Em TODOS os 6 PA recentes dos dois, quem estava atrás marcou depois. O United foi de 0-2 a 2-3 no Arsenal. O último confronto foi 3-0 → 3-2.",
    "contra": "O United é o lanterna e o Forest tem 5 desfalques: pode virar jogo de um time só.",
    "resumo_historico": "Manchester United: 4 PA, 0 DG e 4 com reação nos últimos 5. Nottingham Forest: 2 PA, 0 DG e 2 com reação. Confrontos: 1 PA e 0 DG nos últimos 4.",
+   "veredito": "O jogo mais 'reativo' da semana: em todos os PA recentes dos dois, quem estava atrás marcou.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Sim. O United teve PA em 4 dos últimos 5 (3-0 no Coventry, e saiu 0-2 atrás contra Arsenal, Palace e Newcastle). O Forest abriu 2-0 no Everton e 3-1 no Chelsea."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "É o ponto forte: 6 de 6 PA com reação. O United foi de 0-2 a 2-3 no Arsenal. O Forest deixou o Everton e o Chelsea diminuírem."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "O último foi United 3-0 → 3-2, em maio. Antes, 2-2 em novembro de 2025."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O United é o lanterna (11 pontos) e perdeu 4 dos últimos 5. O Forest está invicto em 5, mas tem 5 desfalques, entre eles Chris Wood e Murillo."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-20",
@@ -470,6 +527,25 @@
    "reacao": "O Hull está invicto em casa e reage: diminuiu de 0-2 para 1-2 no City e cedeu 3-0 → 3-2 para o Palace. O Liverpool deixou o Bournemouth ir de 4-0 a 4-2.",
    "contra": "O Liverpool anda travado no ataque (0-0 com o Leeds, 0-3 no Chelsea) e não tem Gravenberch e Araújo.",
    "resumo_historico": "Hull City: 4 PA, 0 DG e 2 com reação nos últimos 5. Liverpool: 2 PA, 0 DG e 1 com reação. Confrontos: 3 PA e 0 DG nos últimos 3.",
+   "veredito": "Os dois abrem 2 e os jogos do Hull costumam ter reação; o ataque travado do Liverpool é o risco.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Sim. O Hull tem 4 PA nos últimos 5 (2-0 no Tottenham, 2-0 no Bournemouth, 3-0 no Palace, 0-2 no City). O Liverpool abriu 4-0 no Bournemouth."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "Às vezes. O Hull diminuiu de 0-2 para 1-2 no City e deixou o Palace ir de 0-3 a 2-3. O Liverpool deixou o Bournemouth ir de 0-4 a 2-4."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "São antigos (2013 a 2017) e pesam pouco: 3 PA, sem reação."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O Hull está invicto em casa. O Liverpool não tem Gravenberch e Araújo, e o ataque anda travado (0-0 com o Leeds, 0-3 no Chelsea)."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-19",
@@ -614,6 +690,25 @@
    "reacao": "Os dois reagem: o Sunderland buscou 0-2 → 2-2 com o Palace (DG) e 1-2 → 2-2 com o Forest; o Everton diminuiu de 0-2 para 1-2 contra Forest e Brighton.",
    "contra": "O Everton não ganha na liga há 5 jogos e o Sunderland ganhou só 1 de 8 fora.",
    "resumo_historico": "Everton: 3 PA, 0 DG e 2 com reação nos últimos 5. Sunderland: 2 PA, 1 DG e 1 com reação. Confrontos: 1 PA e 0 DG nos últimos 2.",
+   "veredito": "Dois times que não desistem; a dúvida é alguém conseguir abrir 2.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Possível. O Everton fez 4-0 no Fleetwood e saiu 0-2 atrás contra Forest e Brighton. O Sunderland levou 0-2 do Palace e 0-3 do Milan."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "Sim, os dois. O Sunderland buscou 0-2 → 2-2 com o Palace (DG) e 1-2 → 2-2 com o Forest. O Everton diminuiu para 1-2 contra Forest e Brighton."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "O Sunderland ganhou 3-1 em Liverpool com 3 gols no 2º tempo. O outro jogo foi 1-1."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O Everton não ganha na liga há 5 jogos, mas perde pouco em casa (1 de 7). O Sunderland ganhou só 1 de 8 fora e não tem Isidor e Brobbey."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-20",
@@ -751,6 +846,25 @@
    "reacao": "O Chelsea reage: saiu de 0-2 para 2-3 no Forest e fez 3-3 com o City. O Coventry diminuiu de 0-3 para 1-3 no United e empatou o Bournemouth aos 89'.",
    "contra": "O Coventry marca pouco (17 gols em 16 jogos), e quando ele leva 2 o jogo costuma acabar ali.",
    "resumo_historico": "Coventry: 4 PA, 0 DG e 1 com reação nos últimos 5. Chelsea: 3 PA, 0 DG e 1 com reação. Confrontos: sem confrontos recentes.",
+   "veredito": "PA é bem provável; a dúvida é o Coventry ter força para voltar.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Bem provável. O Coventry teve PA em 4 dos últimos 5 (0-6 da Villa, 1-3 do United, 0-3 do Leeds, 2-0 no Ipswich). Os jogos do Chelsea têm média de 3,8 gols."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "Pouco. O Coventry só reagiu uma vez (de 0-3 para 1-3 no United). O Chelsea saiu de 0-2 para 2-3 no Forest e fez 3-3 com o City."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "Não há confrontos recentes."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O Coventry tem saldo de -17 e só 17 gols em 16 jogos. O Chelsea oscila (7V 2E 7D), com só 3 jogos sem sofrer gol, e vem de 0-2 em casa para a Villa."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-19",
@@ -873,6 +987,25 @@
    "reacao": "O Brighton cedeu duas vezes: 2-0 → 2-2 com o Monaco (DG) e 2-0 → 2-1 com o Everton. No último confronto o Fulham virou 0-1 para 2-1.",
    "contra": "O Fulham não ganha desde outubro, não marcou nos últimos 2 e tem dois titulares suspensos.",
    "resumo_historico": "Fulham: 2 PA, 0 DG e 0 com reação nos últimos 5. Brighton: 3 PA, 1 DG e 2 com reação. Confrontos: 0 PA e 0 DG nos últimos 1.",
+   "veredito": "O Brighton abre 2 com facilidade e às vezes relaxa, mas o Fulham quase não faz gol.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Sim, pelo Brighton: 4-0 no Ipswich, 2-0 no Everton e no Monaco. O Fulham levou 0-2 do Brentford em 12 minutos e 0-3 do Leeds."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "O Brighton cede: 2-0 → 2-2 com o Monaco (DG) e 2-0 → 2-1 com o Everton. Mas o Fulham não reagiu em nenhum dos seus PA."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "No último, em janeiro, o Fulham virou 0-1 para 2-1."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O Fulham não ganha desde outubro, não marcou nos últimos 2 e tem 2 titulares suspensos. O Brighton é 3º, com o melhor saldo da liga."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-19",
@@ -1003,6 +1136,25 @@
    "reacao": "A Villa buscou 3-3 depois de estar 0-3 contra o Palace (DG). O Leeds tem Calvert-Lewin em alta.",
    "contra": "O Leeds só levou 12 gols em 16 jogos, nunca reagiu a um 0-2 recente, e os 2 confrontos da última temporada foram 1-1 e 1-2.",
    "resumo_historico": "Aston Villa: 3 PA, 1 DG e 1 com reação nos últimos 5. Leeds: 3 PA, 0 DG e 0 com reação. Confrontos: 0 PA e 0 DG nos últimos 2.",
+   "veredito": "A Villa faz jogo louco, mas o Leeds fecha a casinha e não reage.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Possível. A Villa fez 6-0 no Coventry e 2-0 no Chelsea, e seus jogos têm média de 4,2 gols. O Leeds fez 3-0 no Fulham e no Coventry."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "A Villa sim: buscou 0-3 → 3-3 com o Palace (DG). O Leeds não: perdeu 0-2 do City sem marcar."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "1-1 e 1-2 na última temporada, sem PA."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O Leeds tem a defesa mais sólida da lista (12 gols em 16 jogos). A Villa não tem João Gomes, Goretzka e Lindelöf."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-21",
@@ -1140,6 +1292,25 @@
    "reacao": "O Ipswich buscou 2-2 com a Villa duas vezes no mesmo jogo. O último Brentford 4-3 Ipswich foi jogo aberto.",
    "contra": "Nos 6 PA recentes dos dois, quem estava atrás nunca marcou depois: quando abre 2, o jogo morre.",
    "resumo_historico": "Ipswich: 3 PA, 0 DG e 0 com reação nos últimos 5. Brentford: 3 PA, 0 DG e 0 com reação. Confrontos: 0 PA e 0 DG nos últimos 2.",
+   "veredito": "O Brentford pode abrir 2, mas quando alguém abre, o jogo morre.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Sim, pelo Brentford: 4-0 no United, 2-0 no Fulham. O Ipswich levou 0-4, 0-3 e 0-2 nos últimos 4."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "Não. Nos 6 PA recentes dos dois, quem estava atrás nunca marcou depois."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "0-1 e 4-3 para o Brentford. O 4-3 foi jogo aberto, mas faltam os minutos."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O Ipswich não ganha há 5 jogos e não marcou nos últimos 2. O Brentford está bem na tabela."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-20",
@@ -1277,6 +1448,25 @@
    "reacao": "O Bournemouth marca: buscou 0-4 → 2-4 com o Liverpool e 1-1 → 2-1 contra o Plzeň.",
    "contra": "O Tottenham não ganha há 4 jogos, faz 2,2 gols por jogo, e os 2 últimos confrontos foram 1-0.",
    "resumo_historico": "Tottenham: 2 PA, 0 DG e 0 com reação nos últimos 5. Bournemouth: 3 PA, 0 DG e 1 com reação. Confrontos: 0 PA e 0 DG nos últimos 2.",
+   "veredito": "Tem chance de PA, mas quase nenhuma cara de DG.",
+   "analise": [
+    {
+     "titulo": "Alguém abre 2?",
+     "texto": "Possível. O Bournemouth sofre gol fácil (1-4 do Arsenal, 0-2 do Hull em casa) e o Tottenham levou 2 do Hull em 21 minutos."
+    },
+    {
+     "titulo": "Quem fica atrás reage?",
+     "texto": "Quase nunca. Nos 2 PA do Tottenham ninguém reagiu (0-2 Hull, 2-0 Sunderland). O Bournemouth só reagiu de 0-4 para 2-4 com o Liverpool, com o jogo já perdido, e afundou no 1-4 do Arsenal e no 0-2 do Hull."
+    },
+    {
+     "titulo": "Confrontos diretos",
+     "texto": "Os 2 últimos foram 1-0 e 0-1: gol cedo e depois nada."
+    },
+    {
+     "titulo": "Momento",
+     "texto": "O Tottenham não ganha há 4 jogos e tem a menor média de gols da semana (2,2). O Bournemouth não vence em dezembro. Time sem confiança tende a jogar fechado."
+    }
+   ],
    "recentes_mandante": [
     {
      "data": "2026-12-19",

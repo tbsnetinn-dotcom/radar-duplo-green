@@ -36,7 +36,7 @@ h2 { font-size: 18px; font-weight: 600; margin: 8px 0 12px; }
 .head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: start; }
 .rank { font-family: var(--serif); font-size: 20px; color: var(--muted); min-width: 2ch; }
 .teams { font-size: 18px; font-weight: 600; line-height: 1.25; }
-.vs { color: var(--muted); font-weight: 400; margin: 0 6px; }
+.vs { color: var(--muted); font-weight: 400; }
 .meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
 .score { text-align: right; white-space: nowrap; }
 .num { font-family: var(--serif); font-size: 30px; line-height: 1; }
@@ -101,6 +101,13 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 .ld-tick b { color: #e9fff1; font-weight: 600; }
 .ld-done { margin-top: 14px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #3fe380; opacity: 0; transition: opacity .3s; text-align: center; }
 .ld-done.on { opacity: 1; }
+.verdict { font-weight: 600; line-height: 1.4; }
+.full { border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.full summary { padding: 10px 0; font-size: 14px; }
+.full[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.full section { margin: 0 0 12px; }
+.full h4 { margin: 0 0 3px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.full p { margin: 0; line-height: 1.5; color: var(--fg); max-width: none; }
 </style>
 </head>
 <body>
@@ -315,7 +322,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
       head.append(el('div', 'rank', '#' + g.rank));
       var match = el('div');
       var teams = el('div', 'teams');
-      teams.append(el('span', null, g.mandante), el('span', 'vs', 'x'), el('span', null, g.visitante));
+      teams.append(el('span', null, g.mandante), document.createTextNode(' '), el('span', 'vs', 'x'), document.createTextNode(' '), el('span', null, g.visitante));
       match.append(teams, el('div', 'meta', g.liga + ' · ' + fmtDate(g.data, g.hora)));
       var score = el('div', 'score');
       score.append(el('span', 'num', String(g.nota)), el('span', 'of', ' /100'));
@@ -337,7 +344,16 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
         var d = el('div'); d.append(el('dt', null, x[0]), el('dd', x[2], g[x[1]] || '—')); why.append(d);
       });
 
-      li.append(head, track, fav, why);
+      li.append(head, track, fav);
+      if (g.veredito) li.append(el('div', 'verdict', g.veredito));
+      li.append(why);
+      var an = list(g.analise);
+      if (an.length) {
+        var det = el('details', 'full');
+        det.append(el('summary', null, 'Por que essa nota'));
+        an.forEach(function (a) { var sec = el('section'); sec.append(el('h4', null, a.titulo || ''), el('p', null, a.texto || '')); det.append(sec); });
+        li.append(det);
+      }
 
       var cols = [[g.mandante, 'recentes_mandante', 'Últimos jogos'], [g.visitante, 'recentes_visitante', 'Últimos jogos'], [null, 'confrontos', 'Confrontos diretos']];
       var any = g.resumo_historico || cols.some(function (x) { return list(g[x[1]]).length; });

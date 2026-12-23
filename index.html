@@ -68,9 +68,19 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
   .why { grid-template-columns: repeat(3, 1fr); column-gap: 20px; }
   .hcols { grid-template-columns: repeat(3, 1fr); column-gap: 20px; }
 }
+
+#intro { position: fixed; inset: 0; z-index: 50; background: #050a08; color: #b9f5cf; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity .6s ease; cursor: pointer; }
+#intro.hide { opacity: 0; pointer-events: none; }
+#intro canvas { width: min(88vw, 62vh, 560px); height: min(88vw, 62vh, 560px); }
+#intro .cap { font: 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; text-align: center; min-height: 2.8em; padding: 0 16px; }
+#intro .cap small { display: block; font-weight: 400; letter-spacing: .06em; opacity: .65; text-transform: none; }
+#intro .skip { position: absolute; bottom: 18px; font: 12px var(--sans); opacity: .45; }
+.replay { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.replay:hover { color: var(--fg); }
 </style>
 </head>
 <body>
+<div id="intro" role="img" aria-label="Radar procurando jogos nas 5 grandes ligas"><canvas id="radar" width="1120" height="1120"></canvas><div class="cap" id="cap">Varrendo as 5 grandes ligas…</div><div class="skip">toque para pular</div></div>
 <div class="wrap">
   <h1>Radar Duplo Green</h1>
   <p class="lede">Os jogos da semana nas 5 grandes ligas com mais cara de "favorito abre 2 gols e o adversário busca o empate". Destaque agora: <b id="top">—</b>.</p>
@@ -78,6 +88,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 
   <div class="bar">
     <label>Liga <select id="liga" aria-label="Filtrar por liga"><option value="">Todas as ligas</option></select></label>
+    <button class="replay" id="replay" type="button">◎ Girar o radar</button>
     <div class="keys">
       <span class="key"><span class="dot" style="background:var(--ok)"></span>Forte</span>
       <span class="key"><span class="dot" style="background:var(--good)"></span>Bom</span>
@@ -105,6 +116,121 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
   </details>
 </div>
 
+<script>
+(function () {
+  var intro = document.getElementById('intro'), cv = document.getElementById('radar'), cap = document.getElementById('cap');
+  var ctx = cv.getContext('2d'), W = cv.width, C = W / 2, R = W / 2 - 24;
+  var LON0 = 5, LAT0 = 47, RANGE = 11.5, KX = Math.cos(LAT0 * Math.PI / 180);
+  var PLACES = [
+    { liga: 'Premier League', pais: 'Inglaterra', lon: -1.6, lat: 52.6 },
+    { liga: 'LaLiga', pais: 'Espanha', lon: -3.7, lat: 40.3 },
+    { liga: 'Serie A', pais: 'Itália', lon: 12.2, lat: 42.6 },
+    { liga: 'Bundesliga', pais: 'Alemanha', lon: 10.2, lat: 51.0 },
+    { liga: 'Ligue 1', pais: 'França', lon: 2.4, lat: 46.6 }
+  ];
+  // Contornos simplificados (lon, lat), só para dar a silhueta.
+  var COAST = [
+    [[-5.7,50.0],[-3.0,50.6],[1.4,51.1],[1.7,52.7],[0.2,53.5],[-0.5,54.5],[-1.6,55.6],[-3.0,56.0],[-2.0,57.6],[-3.3,58.6],[-5.0,58.6],[-6.2,57.5],[-5.6,56.3],[-4.9,55.0],[-3.0,54.0],[-3.0,53.4],[-4.6,53.3],[-4.1,52.3],[-5.3,51.8],[-4.0,51.5],[-5.7,50.0]],
+    [[-6.0,52.0],[-6.2,53.9],[-7.3,55.3],[-8.5,54.5],[-10.0,53.4],[-9.8,51.6],[-8.0,51.7],[-6.0,52.0]],
+    [[-8.9,43.2],[-7.0,43.6],[-3.5,43.5],[-1.8,43.4],[-1.4,44.6],[-1.2,46.2],[-2.3,47.2],[-4.6,47.9],[-4.4,48.6],[-1.6,48.7],[0.2,49.7],[1.6,50.9],[2.5,51.1],[3.6,51.4],[4.0,52.0],[4.7,52.9],[5.5,53.4],[7.0,53.6],[8.6,53.9],[8.9,54.9],[8.2,55.5],[8.1,56.8],[10.6,57.7],[10.5,56.5],[12.0,54.4],[14.2,53.9],[18.0,54.8],[21.0,55.0],[23,57],[24,61],[30,61],[30,45],[28.6,44.0],[28.0,41.5],[26.0,40.8],[22.9,40.6],[23.3,39.1],[22.6,36.5],[21.2,37.8],[20.2,39.6],[19.4,41.9],[18.5,42.5],[17.0,43.2],[15.2,44.3],[14.3,45.3],[13.6,45.7],[12.4,45.4],[12.3,44.3],[13.6,43.5],[14.6,42.0],[16.2,41.4],[18.5,40.2],[17.1,39.4],[17.1,38.9],[16.1,38.0],[15.7,38.2],[16.2,39.4],[15.6,40.1],[14.0,40.8],[12.5,41.6],[11.1,42.4],[10.5,43.3],[9.7,44.1],[8.4,44.2],[7.0,43.6],[5.0,43.3],[3.2,43.0],[3.2,41.9],[1.0,41.0],[0.0,39.8],[-0.4,38.4],[-1.6,37.3],[-2.1,36.7],[-4.4,36.7],[-5.6,36.0],[-6.3,36.8],[-7.4,37.2],[-8.9,37.0],[-8.8,38.7],[-9.4,39.4],[-8.7,41.2],[-8.9,43.2]],
+    [[12.4,38.1],[15.6,38.3],[15.1,36.7],[12.4,37.6],[12.4,38.1]],
+    [[8.4,39.0],[9.8,40.9],[9.2,41.3],[8.2,40.9],[8.4,39.0]],
+    [[8.6,41.9],[9.4,43.0],[9.6,42.2],[9.2,41.4],[8.6,41.9]]
+  ];
+  function xy(lon, lat) { return [C + ((lon - LON0) * KX) / RANGE * R, C - (lat - LAT0) / RANGE * R]; }
+  var blips = [], found = null, lit = {}, start = 0, raf = 0, done = false;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SPIN = 1700, TOTAL = reduce ? 900 : 3900;
+
+  window.rdgIntroData = function (rows) {
+    found = rows;
+    blips = [];
+    PLACES.forEach(function (p) {
+      var games = rows.filter(function (r) { return r.liga === p.liga; });
+      var c = xy(p.lon, p.lat);
+      var best = games.reduce(function (m, g) { return Math.max(m, +g.nota || 0); }, 0);
+      var ang = Math.atan2(c[1] - C, c[0] - C);
+      games.forEach(function (g, i) {
+        var a = i * 2.39996, d = 10 + 9 * Math.sqrt(i);
+        blips.push({ x: c[0] + Math.cos(a) * d, y: c[1] + Math.sin(a) * d, nota: +g.nota || 0, ang: ang });
+      });
+      p.n = games.length; p.best = best; p.x = c[0]; p.y = c[1]; p.ang = ang;
+    });
+  };
+
+  function norm(a) { a = a % (2 * Math.PI); return a < 0 ? a + 2 * Math.PI : a; }
+  function col(n, alpha) { var c = n >= 72 ? '63,227,128' : n >= 55 ? '107,156,240' : n >= 41 ? '224,166,64' : '150,160,155'; return 'rgba(' + c + ',' + alpha + ')'; }
+
+  function frame(t) {
+    if (!start) start = t;
+    var el = t - start, sweep = norm(-Math.PI / 2 + (el / SPIN) * 2 * Math.PI);
+    ctx.clearRect(0, 0, W, W);
+    ctx.save(); ctx.beginPath(); ctx.arc(C, C, R, 0, 2 * Math.PI); ctx.clip();
+    var bg = ctx.createRadialGradient(C, C, 0, C, C, R); bg.addColorStop(0, '#0b1d14'); bg.addColorStop(1, '#040906');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, W);
+    ctx.fillStyle = 'rgba(80,200,130,.10)'; ctx.strokeStyle = 'rgba(110,230,160,.35)'; ctx.lineWidth = 2;
+    COAST.forEach(function (poly) { ctx.beginPath(); poly.forEach(function (p, i) { var q = xy(p[0], p[1]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+    ctx.strokeStyle = 'rgba(110,230,160,.22)'; ctx.lineWidth = 1.5;
+    for (var k = 1; k <= 4; k++) { ctx.beginPath(); ctx.arc(C, C, R * k / 4, 0, 2 * Math.PI); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(C - R, C); ctx.lineTo(C + R, C); ctx.moveTo(C, C - R); ctx.lineTo(C, C + R); ctx.stroke();
+    if (!reduce) {
+      for (var j = 0; j < 40; j++) {
+        var a0 = sweep - j * 0.022;
+        ctx.beginPath(); ctx.moveTo(C, C); ctx.arc(C, C, R, a0 - 0.024, a0); ctx.closePath();
+        ctx.fillStyle = 'rgba(80,255,150,' + (0.22 * (1 - j / 40)) + ')'; ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(150,255,190,.9)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(C, C); ctx.lineTo(C + Math.cos(sweep) * R, C + Math.sin(sweep) * R); ctx.stroke();
+    }
+    var swept = reduce ? 99 : el / SPIN;
+    PLACES.forEach(function (p) {
+      if (p.x == null) { var c = xy(p.lon, p.lat); p.x = c[0]; p.y = c[1]; p.ang = Math.atan2(c[1] - C, c[0] - C); }
+      var hit = swept >= norm(p.ang + Math.PI / 2) / (2 * Math.PI);
+      if (hit && found && !lit[p.liga]) lit[p.liga] = t;
+      var on = !!lit[p.liga];
+      ctx.font = '600 26px ui-monospace, Menlo, Consolas, monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = on ? (p.n ? 'rgba(200,255,220,.95)' : 'rgba(160,190,175,.55)') : 'rgba(160,220,185,.35)';
+      var lx = p.x, ly = p.y - 62;
+      if (p.liga === 'Ligue 1') ly = p.y + 60;
+      ctx.fillText(p.pais.toUpperCase(), lx, ly);
+      if (on) {
+        ctx.font = '22px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText(p.n ? p.n + (p.n === 1 ? ' jogo' : ' jogos') : 'em pausa', lx, ly + 26);
+      }
+    });
+    blips.forEach(function (b) {
+      var l = lit[(PLACES.find(function (p) { return p.ang === b.ang; }) || {}).liga];
+      if (!l) return;
+      var age = (t - l) / 1000, pulse = Math.max(0, 1 - age * 1.4);
+      ctx.fillStyle = col(b.nota, 0.95); ctx.beginPath(); ctx.arc(b.x, b.y, 7 + b.nota / 22, 0, 2 * Math.PI); ctx.fill();
+      if (pulse > 0) { ctx.strokeStyle = col(b.nota, pulse); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(b.x, b.y, 8 + (1 - pulse) * 40, 0, 2 * Math.PI); ctx.stroke(); }
+    });
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(110,230,160,.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(C, C, R, 0, 2 * Math.PI); ctx.stroke();
+
+    if (found && el > SPIN * 1.05) {
+      var n = found.length, best = found[0];
+      cap.replaceChildren(document.createTextNode(n ? n + ' jogos encontrados · analisando…' : 'Nenhum jogo nas 5 ligas esta semana'));
+      if (best) { var sm = document.createElement('small'); sm.textContent = 'Destaque: ' + best.mandante + ' x ' + best.visitante + ' · nota ' + best.nota; cap.append(sm); }
+    }
+    if (el >= TOTAL && found) return finish();
+    raf = requestAnimationFrame(frame);
+  }
+  function finish() {
+    if (done) return; done = true; cancelAnimationFrame(raf);
+    intro.classList.add('hide'); document.documentElement.style.overflow = '';
+  }
+  function play() {
+    done = false; start = 0; lit = {}; cap.textContent = 'Varrendo as 5 grandes ligas…';
+    intro.classList.remove('hide'); document.documentElement.style.overflow = 'hidden';
+    raf = requestAnimationFrame(frame);
+  }
+  intro.addEventListener('click', function () { if (found) finish(); });
+  document.getElementById('replay').addEventListener('click', function () { window.scrollTo(0, 0); play(); });
+  window.rdgIntroFail = finish;
+  play();
+})();
+</script>
 <script>
 (function () {
   var state = { rows: [], liga: '' };
@@ -203,8 +329,10 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
       Array.from(new Set(state.rows.map(function (r) { return r.liga; }))).forEach(function (l) { sel.append(new Option(l, l)); });
       sel.onchange = function () { state.liga = sel.value; render(); };
       render();
+      if (window.rdgIntroData) window.rdgIntroData(state.rows);
     })
     .catch(function () {
+      if (window.rdgIntroFail) window.rdgIntroFail();
       document.getElementById('upd').textContent = '';
       document.getElementById('cards').replaceChildren(el('li', 'empty', 'Não foi possível carregar o radar agora. Tente recarregar a página.'));
     });

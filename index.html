@@ -142,6 +142,9 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 .pos { font-size: 12px; font-weight: 500; color: var(--muted); }
 .ctx { border-left: 3px solid var(--good); background: color-mix(in srgb, var(--good) 8%, transparent); border-radius: 0 8px 8px 0; padding: 8px 12px; line-height: 1.5; }
 .ctx b { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+.range { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
+.range label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.range input { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; color-scheme: light dark; }
 </style>
 </head>
 <body>
@@ -168,7 +171,11 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
   </div>
 
   <h2 id="rk-title">Ranking da semana</h2>
-  <div class="days" id="days" role="group" aria-label="Escolher o dia"></div>
+  <div class="range" id="range" hidden>
+    <label>De <input type="date" id="de"></label>
+    <label>Até <input type="date" id="ate"></label>
+  </div>
+  <div class="days" id="days" role="group" aria-label="Atalhos de dia"></div>
   <ol class="list" id="cards"></ol>
 
   <details>
@@ -386,8 +393,11 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
   }
   function render() {
     var box = document.getElementById('cards');
-    var rows = state.rows.filter(function (r) { return (!state.liga || r.liga === state.liga) && (!state.dia || r.data === state.dia); });
-    document.getElementById('rk-title').textContent = state.dia ? 'Melhores jogos de ' + fmtDate(state.dia, '') : 'Ranking da semana';
+    var rows = state.rows.filter(function (r) { return (!state.liga || r.liga === state.liga) && (!state.de || r.data >= state.de) && (!state.ate || r.data <= state.ate); });
+    var tt = 'Ranking da semana';
+    if (state.de && state.de === state.ate) tt = 'Melhores jogos de ' + fmtDate(state.de, '');
+    else if (state.de || state.ate) tt = 'Melhores jogos de ' + fmtDate(state.de || state.min, '') + ' a ' + fmtDate(state.ate || state.max, '');
+    document.getElementById('rk-title').textContent = tt;
     box.replaceChildren();
     if (!rows.length) { box.append(el('li', 'empty', 'Nenhum jogo nesse filtro.')); return; }
     rows.forEach(function (g, idx) {
@@ -510,21 +520,29 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
       sel.onchange = function () { state.liga = sel.value; render(); };
       var dias = Array.from(new Set(state.rows.map(function (r) { return r.data; }).filter(Boolean))).sort();
       var hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
-      var futuros = dias.filter(function (x) { return x >= hoje; });
-      state.dia = dias.length > 1 ? (futuros[0] || '') : '';
-      var dbox = document.getElementById('days');
+      var dbox = document.getElementById('days'), de = document.getElementById('de'), ate = document.getElementById('ate');
+      state.min = dias[0] || ''; state.max = dias[dias.length - 1] || '';
+      // Padrão: de hoje até o último dia com jogos (ex.: de hoje até domingo)
+      if (hoje < state.min) state.min = hoje;
+      state.de = hoje >= state.min && hoje <= state.max ? hoje : state.min;
+      state.ate = state.max;
       function drawDays() {
+        de.value = state.de; ate.value = state.ate;
         dbox.replaceChildren();
         [''].concat(dias).forEach(function (x) {
           var n = state.rows.filter(function (r) { return !x || r.data === x; }).length;
           var b = el('button', null, x ? (x === hoje ? 'Hoje' : fmtDate(x, '')) : 'Semana toda');
           b.type = 'button'; b.append(el('small', null, n + (n === 1 ? ' jogo' : ' jogos')));
-          b.setAttribute('aria-pressed', String(state.dia === x));
-          b.onclick = function () { state.dia = x; drawDays(); render(); };
+          var on = x ? (state.de === x && state.ate === x) : (state.de === state.min && state.ate === state.max);
+          b.setAttribute('aria-pressed', String(on));
+          b.onclick = function () { state.de = x || state.min; state.ate = x || state.max; drawDays(); render(); };
           dbox.append(b);
         });
       }
-      if (dias.length > 1) drawDays();
+      [de, ate].forEach(function (inp) { inp.min = state.min; inp.max = state.max; });
+      de.onchange = function () { state.de = de.value || state.min; if (state.ate < state.de) state.ate = state.de; drawDays(); render(); };
+      ate.onchange = function () { state.ate = ate.value || state.max; if (state.de > state.ate) state.de = state.ate; drawDays(); render(); };
+      if (dias.length) { document.getElementById('range').hidden = false; drawDays(); }
       render();
       if (window.rdgIntroData) window.rdgIntroData(state.rows);
     })

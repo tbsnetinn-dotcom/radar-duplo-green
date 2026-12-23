@@ -162,7 +162,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
   ];
   function xy(lon, lat) { return [C + ((lon - LON0) * KX) / RANGE * R, C - (lat - LAT0) / RANGE * R]; }
   var blips = [], found = null, lit = {}, start = 0, raf = 0, done = false;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false; // o radar gira sempre, mesmo com 'reduzir animações' ligado
   var SPIN = 1700, TOTAL = reduce ? 900 : 3500;
 
   window.rdgIntroData = function (rows) {
@@ -278,7 +278,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     intro.classList.remove('hide'); document.documentElement.style.overflow = 'hidden';
     raf = requestAnimationFrame(frame);
   }
-  intro.addEventListener('click', function () { if (found) finish(); });
+  intro.addEventListener('click', function () { if (found && start && performance.now() - start > 1500) finish(); });
   document.getElementById('replay').addEventListener('click', function () { window.scrollTo(0, 0); play(); });
   window.rdgIntroFail = finish;
   play();

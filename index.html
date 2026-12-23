@@ -193,7 +193,11 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 <script>
 (function () {
   var intro = document.getElementById('intro'), cv = document.getElementById('radar'), cap = document.getElementById('cap');
-  var ctx = cv.getContext('2d'), W = cv.width, C = W / 2, R = W / 2 - 24;
+  var ctx = cv.getContext('2d'), W = 1120, C = W / 2, R = W / 2 - 24;
+  // Resolução do desenho do tamanho da tela (e não 1120px fixos): bem mais leve no celular
+  var PX = Math.min(W, Math.round((cv.getBoundingClientRect().width || 400) * Math.min(window.devicePixelRatio || 1, 2)));
+  cv.width = cv.height = PX;
+  var SC = PX / W, fixo = null;
   var LON0 = 5, LAT0 = 47, RANGE = 11.5, KX = Math.cos(LAT0 * Math.PI / 180);
   var PLACES = [
     { liga: 'Premier League', pais: 'Inglaterra', lon: -1.6, lat: 52.6 },
@@ -226,7 +230,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
       var ang = Math.atan2(c[1] - C, c[0] - C);
       games.forEach(function (g, i) {
         var a = i * 2.39996, d = 10 + 9 * Math.sqrt(i);
-        blips.push({ x: c[0] + Math.cos(a) * d, y: c[1] + Math.sin(a) * d, nota: +g.nota || 0, ang: ang });
+        blips.push({ x: c[0] + Math.cos(a) * d, y: c[1] + Math.sin(a) * d, nota: +g.nota || 0, ang: ang, liga: p.liga });
       });
       p.n = games.length; p.best = best; p.x = c[0]; p.y = c[1]; p.ang = ang;
     });
@@ -235,23 +239,37 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
   function norm(a) { a = a % (2 * Math.PI); return a < 0 ? a + 2 * Math.PI : a; }
   function col(n, alpha) { var c = n >= 72 ? '63,227,128' : n >= 55 ? '107,156,240' : n >= 41 ? '224,166,64' : '150,160,155'; return 'rgba(' + c + ',' + alpha + ')'; }
 
+  function desenhaFixo() {
+    // Fundo, mapa, círculos e mira: desenhados uma vez só
+    fixo = document.createElement('canvas'); fixo.width = fixo.height = PX;
+    var f = fixo.getContext('2d'); f.setTransform(SC, 0, 0, SC, 0, 0);
+    f.save(); f.beginPath(); f.arc(C, C, R, 0, 2 * Math.PI); f.clip();
+    var bg = f.createRadialGradient(C, C, 0, C, C, R); bg.addColorStop(0, '#0b1d14'); bg.addColorStop(1, '#040906');
+    f.fillStyle = bg; f.fillRect(0, 0, W, W);
+    f.fillStyle = 'rgba(80,200,130,.10)'; f.strokeStyle = 'rgba(110,230,160,.35)'; f.lineWidth = 2;
+    COAST.forEach(function (poly) { f.beginPath(); poly.forEach(function (p, i) { var q = xy(p[0], p[1]); i ? f.lineTo(q[0], q[1]) : f.moveTo(q[0], q[1]); }); f.closePath(); f.fill(); f.stroke(); });
+    f.strokeStyle = 'rgba(110,230,160,.22)'; f.lineWidth = 1.5;
+    for (var k = 1; k <= 4; k++) { f.beginPath(); f.arc(C, C, R * k / 4, 0, 2 * Math.PI); f.stroke(); }
+    f.beginPath(); f.moveTo(C - R, C); f.lineTo(C + R, C); f.moveTo(C, C - R); f.lineTo(C, C + R); f.stroke();
+    f.restore();
+    f.strokeStyle = 'rgba(110,230,160,.6)'; f.lineWidth = 3; f.beginPath(); f.arc(C, C, R, 0, 2 * Math.PI); f.stroke();
+  }
+  var TRAIL = 0.9;
   function frame(t) {
     if (!start) start = t;
+    if (!fixo) desenhaFixo();
     var el = t - start, sweep = norm(-Math.PI / 2 + (el / SPIN) * 2 * Math.PI);
-    ctx.clearRect(0, 0, W, W);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, PX, PX); ctx.drawImage(fixo, 0, 0);
+    ctx.setTransform(SC, 0, 0, SC, 0, 0);
     ctx.save(); ctx.beginPath(); ctx.arc(C, C, R, 0, 2 * Math.PI); ctx.clip();
-    var bg = ctx.createRadialGradient(C, C, 0, C, C, R); bg.addColorStop(0, '#0b1d14'); bg.addColorStop(1, '#040906');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, W);
-    ctx.fillStyle = 'rgba(80,200,130,.10)'; ctx.strokeStyle = 'rgba(110,230,160,.35)'; ctx.lineWidth = 2;
-    COAST.forEach(function (poly) { ctx.beginPath(); poly.forEach(function (p, i) { var q = xy(p[0], p[1]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fill(); ctx.stroke(); });
-    ctx.strokeStyle = 'rgba(110,230,160,.22)'; ctx.lineWidth = 1.5;
-    for (var k = 1; k <= 4; k++) { ctx.beginPath(); ctx.arc(C, C, R * k / 4, 0, 2 * Math.PI); ctx.stroke(); }
-    ctx.beginPath(); ctx.moveTo(C - R, C); ctx.lineTo(C + R, C); ctx.moveTo(C, C - R); ctx.lineTo(C, C + R); ctx.stroke();
     if (!reduce) {
-      for (var j = 0; j < 40; j++) {
-        var a0 = sweep - j * 0.022;
-        ctx.beginPath(); ctx.moveTo(C, C); ctx.arc(C, C, R, a0 - 0.024, a0); ctx.closePath();
-        ctx.fillStyle = 'rgba(80,255,150,' + (0.22 * (1 - j / 40)) + ')'; ctx.fill();
+      // Rastro do ponteiro: um único degradê cônico em vez de 40 fatias
+      if (ctx.createConicGradient) {
+        var g = ctx.createConicGradient(sweep - TRAIL, C, C);
+        g.addColorStop(0, 'rgba(80,255,150,0)'); g.addColorStop(TRAIL / (2 * Math.PI), 'rgba(80,255,150,.24)'); g.addColorStop(TRAIL / (2 * Math.PI) + 0.0001, 'rgba(80,255,150,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(C, C); ctx.arc(C, C, R, sweep - TRAIL, sweep); ctx.closePath(); ctx.fill();
+      } else {
+        for (var j = 0; j < 8; j++) { var a0 = sweep - j * 0.11; ctx.beginPath(); ctx.moveTo(C, C); ctx.arc(C, C, R, a0 - 0.11, a0); ctx.closePath(); ctx.fillStyle = 'rgba(80,255,150,' + (0.2 * (1 - j / 8)) + ')'; ctx.fill(); }
       }
       ctx.strokeStyle = 'rgba(150,255,190,.9)'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(C, C); ctx.lineTo(C + Math.cos(sweep) * R, C + Math.sin(sweep) * R); ctx.stroke();
@@ -273,14 +291,13 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
       }
     });
     blips.forEach(function (b) {
-      var l = lit[(PLACES.find(function (p) { return p.ang === b.ang; }) || {}).liga];
+      var l = lit[b.liga];
       if (!l) return;
       var age = (t - l) / 1000, pulse = Math.max(0, 1 - age * 1.4);
       ctx.fillStyle = col(b.nota, 0.95); ctx.beginPath(); ctx.arc(b.x, b.y, 7 + b.nota / 22, 0, 2 * Math.PI); ctx.fill();
       if (pulse > 0) { ctx.strokeStyle = col(b.nota, pulse); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(b.x, b.y, 8 + (1 - pulse) * 40, 0, 2 * Math.PI); ctx.stroke(); }
     });
     ctx.restore();
-    ctx.strokeStyle = 'rgba(110,230,160,.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(C, C, R, 0, 2 * Math.PI); ctx.stroke();
 
     if (found && el > SPIN * 1.05) {
       var n = found.length, best = found[0];
@@ -293,6 +310,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
   function finish() {
     if (done) return; done = true; cancelAnimationFrame(raf);
     intro.classList.add('hide'); document.documentElement.style.overflow = '';
+    setTimeout(function () { if (done) intro.style.display = 'none'; }, 700);
   }
   var ltimer = 0;
   function loading() {
@@ -326,7 +344,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     document.getElementById('ldfill').style.width = '0'; document.getElementById('ldpct').textContent = '0%';
     document.querySelectorAll('#ldsteps li').forEach(function (li) { li.className = ''; }); document.getElementById('ldtick').replaceChildren();
     done = false; start = 0; lit = {}; cap.textContent = 'Varrendo as 5 grandes ligas…';
-    intro.classList.remove('hide'); document.documentElement.style.overflow = 'hidden';
+    intro.style.display = ''; intro.classList.remove('hide'); document.documentElement.style.overflow = 'hidden';
     raf = requestAnimationFrame(frame);
   }
   intro.addEventListener('click', function () { if (found && start && performance.now() - start > 1500) finish(); });

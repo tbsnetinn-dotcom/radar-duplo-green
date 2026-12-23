@@ -50,13 +50,39 @@ h2 { font-size: 18px; font-weight: 600; margin: 8px 0 12px; }
 .why dt { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 4px; }
 .why dd { margin: 0; line-height: 1.45; }
 .why dd.against { color: var(--muted); }
-.hist { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 10px; }
-.hsum { line-height: 1.45; }
-.hcols { display: grid; gap: 14px; }
-.hcol h3 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 4px; }
-.hcol ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.hcol li { font-size: 13px; line-height: 1.4; }
-.seq { display: block; color: var(--muted); }
+.hist { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 10px; }
+.h-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.form { display: grid; gap: 8px; }
+.f-row { display: grid; grid-template-columns: minmax(0, 7.5em) auto 1fr; align-items: center; gap: 10px; }
+.f-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-dots { display: flex; gap: 5px; }
+.f-none { font-size: 12px; color: var(--muted); }
+.f-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.dot2 { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: none; }
+.dot2.dg { background: var(--ok); }
+.dot2.rc { background: var(--good); }
+.dot2.pa { background: var(--warn); }
+.dot2.no { background: transparent; border: 2px solid var(--line); }
+.f-leg { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+.f-leg span { display: inline-flex; align-items: center; gap: 5px; }
+.f-leg .dot2 { width: 10px; height: 10px; }
+.games { border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.games summary { padding: 10px 0; font-size: 14px; cursor: pointer; }
+.g-team { margin: 10px 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.g-row { padding: 8px 0; border-top: 1px solid var(--line); }
+.g-top { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.g-res { width: 20px; height: 20px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex: none; }
+.g-res.v { background: var(--ok); } .g-res.e { background: var(--weak); } .g-res.d { background: #c0392b; }
+.g-opp { flex: 1; min-width: 0; }
+.g-score { font-weight: 700; font-variant-numeric: tabular-nums; }
+.g-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.g-date { font-size: 12px; }
+.g-path { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 4px; }
+.g-step b { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+.g-step small { font-size: 11px; }
+.g-step.s-pa b { color: var(--warn); } .g-step.s-rc b { color: var(--good); } .g-step.s-dg b { color: var(--ok); }
+.g-arrow { opacity: .5; }
+.chip.no { display: none; }
 .chip { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid currentColor; vertical-align: 1px; }
 .chip.pa { color: var(--warn); }
 .chip.dg { color: var(--ok); }
@@ -309,6 +335,30 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     return dias[d.getUTCDay()] + ' ' + String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + (hora ? ' · ' + hora : '');
   }
 
+  var KLABEL = { dg: 'DG', rc: 'reagiu', pa: 'PA', no: 'sem PA' };
+  function kind(it) { return yes(it.dg) ? 'dg' : yes(it.reacao) ? 'rc' : yes(it.pa) ? 'pa' : 'no'; }
+  function count(items) { var c = { pa: 0, dg: 0, rc: 0 }; items.forEach(function (it) { if (yes(it.pa)) c.pa++; if (yes(it.dg)) c.dg++; if (yes(it.dg) || yes(it.reacao)) c.rc++; }); return c; }
+  function resultOf(p) { var m = /^(\d+)-(\d+)/.exec(p || ''); if (!m) return 'e'; return +m[1] > +m[2] ? 'v' : +m[1] < +m[2] ? 'd' : 'e'; }
+  function goalPath(seq) {
+    if (!seq) return null;
+    if (seq === 'sem gols') return el('span', 'g-path', 'sem gols');
+    var parts = seq.split(/,\s*/), box = el('span', 'g-path'), lead2 = false, prevDiff = 0;
+    parts.forEach(function (p, i) {
+      var m = /^(\d+)-(\d+)\s*(.*)$/.exec(p.trim());
+      if (i) box.append(el('span', 'g-arrow', '→'));
+      if (!m) { box.append(el('span', 'g-step', p)); return; }
+      var a = +m[1], b = +m[2], diff = a - b, cls = 'g-step';
+      if (!lead2 && Math.abs(diff) >= 2) { lead2 = true; cls += ' s-pa'; }
+      else if (lead2 && diff === 0) cls += ' s-dg';
+      else if (lead2 && Math.abs(diff) < Math.abs(prevDiff)) cls += ' s-rc';
+      prevDiff = diff;
+      var st = el('span', cls); st.append(el('b', null, a + '-' + b));
+      var min = m[3].replace(/'$/, '').trim();
+      if (min) st.append(el('small', null, ' ' + (/^\d/.test(min) ? min + "'" : min)));
+      box.append(st);
+    });
+    return box;
+  }
   function render() {
     var box = document.getElementById('cards');
     var rows = state.rows.filter(function (r) { return !state.liga || r.liga === state.liga; });
@@ -355,32 +405,62 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
         li.append(det);
       }
 
-      var cols = [[g.mandante, 'recentes_mandante', 'Últimos jogos'], [g.visitante, 'recentes_visitante', 'Últimos jogos'], [null, 'confrontos', 'Confrontos diretos']];
-      var any = g.resumo_historico || cols.some(function (x) { return list(g[x[1]]).length; });
-      if (any) {
+      var groups = [[g.mandante, 'recentes_mandante'], [g.visitante, 'recentes_visitante'], ['Confrontos', 'confrontos']];
+      if (groups.some(function (x) { return list(g[x[1]]).length; })) {
         var hist = el('div', 'hist');
-        if (g.resumo_historico) hist.append(el('div', 'hsum', g.resumo_historico));
-        var wrap = el('div', 'hcols');
-        cols.forEach(function (x) {
+        hist.append(el('div', 'h-title', 'Histórico recente'));
+        var form = el('div', 'form');
+        groups.forEach(function (x) {
           var items = list(g[x[1]]);
-          var col = el('div', 'hcol');
-          col.append(el('h3', null, x[0] ? x[2] + ' · ' + x[0] : x[2]));
-          var ul = el('ul');
-          if (!items.length) ul.append(el('li', null, 'Sem dados.'));
+          var r = el('div', 'f-row');
+          r.append(el('div', 'f-name', x[0]));
+          var dots = el('div', 'f-dots');
+          if (!items.length) dots.append(el('span', 'f-none', 'sem jogos recentes'));
           items.forEach(function (it) {
-            var row = el('li');
-            var when = it.data ? fmtDate(it.data, '') + ' · ' : '';
-            var txt = it.jogo ? it.jogo : ((it.local === 'F' ? 'fora x ' : it.local === 'C' ? 'casa x ' : 'x ') + (it.adversario || '') + ' ' + (it.placar || ''));
-            row.append(el('span', null, when + txt));
-            if (yes(it.pa)) row.append(el('span', 'chip pa', 'PA'));
-            if (yes(it.dg)) row.append(el('span', 'chip dg', 'DG'));
-            else if (yes(it.reacao)) row.append(el('span', 'chip rc', 'reagiu'));
-            if (it.sequencia) row.append(el('span', 'seq', it.sequencia));
-            ul.append(row);
+            var k = kind(it), d = el('span', 'dot2 ' + k);
+            d.title = (it.jogo || ((it.adversario || '') + ' ' + (it.placar || ''))) + ' · ' + KLABEL[k];
+            dots.append(d);
           });
-          col.append(ul); wrap.append(col);
+          r.append(dots);
+          var c = count(items);
+          r.append(el('div', 'f-count', items.length ? (c.dg + ' DG · ' + c.rc + ' reagiu · ' + c.pa + ' PA') : ''));
+          form.append(r);
         });
-        hist.append(wrap);
+        hist.append(form);
+        var leg = el('div', 'f-leg');
+        [['dg', 'DG'], ['rc', 'reagiu'], ['pa', 'PA sem reação'], ['no', 'sem PA']].forEach(function (x) {
+          var sp = el('span'); sp.append(el('span', 'dot2 ' + x[0]), document.createTextNode(x[1])); leg.append(sp);
+        });
+        hist.append(leg);
+
+        var det2 = el('details', 'games');
+        det2.append(el('summary', null, 'Ver jogo a jogo'));
+        groups.forEach(function (x) {
+          var items = list(g[x[1]]);
+          if (!items.length) return;
+          det2.append(el('h4', 'g-team', x[1] === 'confrontos' ? 'Confrontos diretos' : x[0]));
+          items.forEach(function (it) {
+            var row = el('div', 'g-row'), top = el('div', 'g-top');
+            if (it.jogo) {
+              top.append(el('span', 'g-opp', it.jogo));
+            } else {
+              var res = resultOf(it.placar);
+              top.append(el('span', 'g-res ' + res, res.toUpperCase()));
+              top.append(el('span', 'g-opp', (it.adversario || '') + (it.local === 'F' ? ' (fora)' : it.local === 'C' ? ' (casa)' : '')));
+              top.append(el('span', 'g-score', it.placar || ''));
+            }
+            var k = kind(it);
+            if (k !== 'no') top.append(el('span', 'chip ' + k, KLABEL[k]));
+            row.append(top);
+            var meta = el('div', 'g-meta');
+            if (it.data) meta.append(el('span', 'g-date', fmtDate(it.data, '')));
+            var path = goalPath(it.sequencia);
+            if (path) meta.append(path);
+            row.append(meta);
+            det2.append(row);
+          });
+        });
+        hist.append(det2);
         li.append(hist);
       }
       box.append(li);

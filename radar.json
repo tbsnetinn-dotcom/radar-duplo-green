@@ -146,28 +146,32 @@
      "jogo": "Crystal Palace 1-2 Arsenal",
      "sequencia": "",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2025-12-23",
      "jogo": "Arsenal 1-1 Crystal Palace (Copa da Liga)",
      "sequencia": "1-0 80', 1-1 nos acréscimos",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2025-10-26",
      "jogo": "Arsenal 1-0 Crystal Palace",
      "sequencia": "1-0 39'",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2025-04-23",
      "jogo": "Arsenal 2-2 Crystal Palace",
      "sequencia": "1-0, 1-1, 2-1, 2-2",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     }
    ],
    "contexto": "Jogo de quem precisa muito contra quem não pode tropeçar. O Palace é 18º (12 pts), entre os 3 últimos e só 1 ponto acima do lanterna: em casa, vai pra cima mesmo perdendo. O Arsenal é líder (37), 6 pontos à frente do City, e quer manter a distância: se abrir 2, tende a administrar, e é aí que a reação aparece.",
@@ -321,28 +325,32 @@
      "jogo": "Man City 2-1 Newcastle",
      "sequencia": "",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2026-01-13",
      "jogo": "Newcastle 0-2 Man City (Copa da Liga)",
      "sequencia": "",
      "pa": true,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "",
      "jogo": "Newcastle 2-1 Man City (nov/2025)",
      "sequencia": "1-0 63', 1-1, 2-1 70'",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "",
      "jogo": "Man City 4-0 Newcastle (fev/2025)",
      "sequencia": "",
      "pa": true,
-     "dg": false
+     "dg": false,
+     "reacao": false
     }
    ],
    "contexto": "O City é 2º (31) e está 6 pontos atrás do Arsenal: precisa ganhar para não deixar o líder fugir. O Newcastle é 8º (25), a 2 pontos do 5º lugar, e briga por vaga europeia. Os dois precisam do resultado, então ninguém se contenta com o empate.",
@@ -414,7 +422,8 @@
      "placar": "1-1",
      "sequencia": "1-0 33', 1-1 (minuto não informado)",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2026-12-05",
@@ -503,21 +512,24 @@
      "jogo": "Forest 2-2 Man United",
      "sequencia": "",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2025-04-01",
      "jogo": "Forest 1-0 Man United",
      "sequencia": "",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2024-12-07",
      "jogo": "Man United 2-3 Forest",
      "sequencia": "",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     }
    ],
    "contexto": "O United é o lanterna (20º, 11 pts) e joga em casa com obrigação de vencer: perdendo, vai se lançar todo para frente. O Forest é 13º (18) e está 6 pontos acima da zona de baixo, mais tranquilo. Time desesperado atrás no placar é exatamente o perfil da reação.",
@@ -671,21 +683,24 @@
      "jogo": "Hull 2-0 Liverpool",
      "sequencia": "",
      "pa": true,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "",
      "jogo": "Liverpool 5-1 Hull (set/2016)",
      "sequencia": "",
      "pa": true,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "",
      "jogo": "Hull 3-1 Liverpool (dez/2013)",
      "sequencia": "",
      "pa": true,
-     "dg": false
+     "dg": false,
+     "reacao": false
     }
    ],
    "contexto": "O Liverpool é 4º (29) e defende o G4, com o Leeds 2 pontos atrás. O Hull, que subiu nesta temporada, é a surpresa: 9º (24), a 3 pontos do 5º, e invicto em casa. O Hull não tem pressão; o Liverpool tem.",
@@ -839,14 +854,16 @@
      "jogo": "Everton 1-3 Sunderland (2025/26)",
      "sequencia": "1-0 43', 1-1 59', 1-2 81', 1-3 90+1'",
      "pa": true,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2025-11-03",
      "jogo": "Sunderland 1-1 Everton",
      "sequencia": "0-1 15', 1-1 46'",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     }
    ],
    "contexto": "Duelo da parte de baixo. O Everton é 14º (18) e o Sunderland 16º (14), só 2 pontos acima do Palace (18º). O Sunderland precisa pontuar para não entrar na zona; o Everton quer abrir distância. Jogo tenso: quem ficar atrás dificilmente aceita a derrota.",
@@ -1146,7 +1163,8 @@
      "jogo": "Fulham 2-1 Brighton",
      "sequencia": "0-1 28', 1-1 72', 2-1 90+2'",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     }
    ],
    "contexto": "O Fulham é 17º (13), só 1 ponto acima da zona de baixo, e não ganha desde outubro: precisa pontuar. O Brighton é 3º (30), 1 ponto atrás do City, e quer o G2. O Fulham tem necessidade, mas falta gol para reagir.",
@@ -1300,14 +1318,16 @@
      "jogo": "Aston Villa 1-1 Leeds (2025/26)",
      "sequencia": "0-1 31', 1-1",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2025-11-23",
      "jogo": "Leeds 1-2 Aston Villa",
      "sequencia": "1-0 8', 1-1 48', 1-2 75'",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     }
    ],
    "contexto": "Confronto direto pela parte de cima. O Leeds é 5º (27) e a Villa 7º (25): quem vencer fica com a vaga europeia. Jogo grande e equilibrado, que tende a ser mais estudado.",
@@ -1461,14 +1481,16 @@
      "jogo": "Ipswich 0-1 Brentford",
      "sequencia": "",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2024-10-26",
      "jogo": "Brentford 4-3 Ipswich",
      "sequencia": "",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     }
    ],
    "contexto": "O Ipswich é 19º (12), entre os 3 últimos, e precisa de pontos em casa. O Brentford é 6º (25), a 2 pontos do 5º lugar. O Ipswich tem necessidade, mas não marcou nos últimos 2 jogos.",
@@ -1622,14 +1644,16 @@
      "jogo": "Tottenham 0-1 Bournemouth",
      "sequencia": "0-1 5'",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     },
     {
      "data": "2024-12-05",
      "jogo": "Bournemouth 1-0 Tottenham",
      "sequencia": "1-0 17'",
      "pa": false,
-     "dg": false
+     "dg": false,
+     "reacao": false
     }
    ],
    "contexto": "Jogo de meio de tabela sem urgência. O Bournemouth é 11º (23) e o Tottenham 12º (20): nenhum está perto da zona de baixo nem da Europa. Sem pressão de tabela, a tendência é jogo mais morno, o que reforça a nota baixa.",

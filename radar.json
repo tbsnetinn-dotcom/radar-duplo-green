@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T14:50:02Z",
+ "atualizado_em": "2026-12-24T09:43:23Z",
  "rows": [
   {
    "id": "pl-cry-ars-2712",
@@ -1642,11 +1642,11 @@
  "meta": [
   {
    "label": "Semana",
-   "value": "23 a 27 de dezembro de 2026"
+   "value": "24 a 27 de dezembro de 2026"
   },
   {
    "label": "Ligas",
-   "value": "Só a Premier League joga nesta semana. LaLiga, Serie A, Bundesliga e Ligue 1 estão em pausa de fim de ano e voltam no início de janeiro."
+   "value": "Premier League (10 jogos, rodada 17 completa). LaLiga, Serie A, Bundesliga e Ligue 1 estão na pausa de Natal e voltam em janeiro."
   },
   {
    "label": "Horários",
@@ -1654,7 +1654,7 @@
   },
   {
    "label": "Como a nota é feita",
-   "value": "Nota de 0 a 100 dada pelo Claude. O cenário buscado: qualquer um dos dois times abre 2 gols de vantagem e quem está atrás reage e empata ou vira. Maior peso: histórico de PA, DG e reações nos últimos jogos dos dois times e nos confrontos diretos. Depois: chance de alguém abrir 2 e capacidade de reação de quem fica atrás."
+   "value": "Nota de 0 a 100 dada pelo Claude. O cenário buscado: qualquer um dos dois times abre 2 gols de vantagem e quem está atrás reage e empata ou vira. Maior peso: histórico de PA, DG e reações nos últimos jogos dos dois times e nos confrontos diretos. Depois: chance de alguém abrir 2, capacidade de reação de quem fica atrás e o contexto da tabela."
   },
   {
    "label": "Fontes",

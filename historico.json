@@ -15358,5 +15358,465 @@
 "reacao": true
 }
 ]
+},
+"confrontos_anteriores": {
+"Arsenal x Fulham": [
+{
+"data": "2026-05-02",
+"jogo": "Arsenal 3-0 Fulham",
+"sequencia": "1-0 9', 2-0 40', 3-0 45+4'",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "2025-10-18",
+"jogo": "Fulham 0-1 Arsenal",
+"sequencia": "0-1 58'",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "2025-04-01",
+"jogo": "Arsenal 2-1 Fulham",
+"sequencia": "1-0 37', 2-0 73', 2-1 90+4'",
+"pa": true,
+"dg": false,
+"reacao": true
+}
+],
+"Everton x Leeds": [
+{
+"data": "2026-01-26",
+"jogo": "Everton 1-1 Leeds",
+"sequencia": "0-1 28', 1-1 76'",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "2025-08-18",
+"jogo": "Leeds 1-0 Everton",
+"sequencia": "1-0 84'",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Brighton x Tottenham": [
+{
+"data": "",
+"jogo": "Tottenham 2-2 Brighton",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Brighton 2-2 Tottenham",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Everton x Manchester City": [
+{
+"data": "",
+"jogo": "Everton 3-3 Manchester City",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Manchester City 2-0 Everton",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Newcastle x Nottingham Forest": [
+{
+"data": "",
+"jogo": "Newcastle 2-0 Nottingham Forest",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Nottingham Forest 1-1 Newcastle",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Manchester United x Sunderland": [
+{
+"data": "",
+"jogo": "Manchester United 2-0 Sunderland",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Sunderland 0-0 Manchester United",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Bournemouth x Crystal Palace": [
+{
+"data": "",
+"jogo": "Crystal Palace 3-3 Bournemouth",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Bournemouth 3-0 Crystal Palace",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Aston Villa x Liverpool": [
+{
+"data": "",
+"jogo": "Aston Villa 4-2 Liverpool",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Liverpool 2-0 Aston Villa",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Brighton x Manchester United": [
+{
+"data": "",
+"jogo": "Brighton 0-3 Manchester United",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Manchester United 4-2 Brighton",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Brentford x Crystal Palace": [
+{
+"data": "",
+"jogo": "Brentford 2-2 Crystal Palace",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Crystal Palace 2-0 Brentford",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Fulham x Nottingham Forest": [
+{
+"data": "",
+"jogo": "Nottingham Forest 0-0 Fulham",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Fulham 1-0 Nottingham Forest",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Aston Villa x Bournemouth": [
+{
+"data": "",
+"jogo": "Bournemouth 1-1 Aston Villa",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Aston Villa 4-0 Bournemouth",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Chelsea x Newcastle": [
+{
+"data": "",
+"jogo": "Chelsea 0-1 Newcastle",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Newcastle 2-2 Chelsea",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Manchester City x Tottenham": [
+{
+"data": "",
+"jogo": "Manchester City 0-2 Tottenham",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Tottenham 2-2 Manchester City",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Atlético Madrid x Rayo Vallecano": [
+{
+"data": "2026-02-15",
+"jogo": "Rayo Vallecano 3-0 Atlético Madrid",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "2025-09-24",
+"jogo": "Atlético Madrid 3-2 Rayo Vallecano",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Atlético Madrid 3-0 Rayo Vallecano",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Levante x Valencia": [
+{
+"data": "",
+"jogo": "Valencia 1-0 Levante",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Levante 0-2 Valencia",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Osasuna x Real Sociedad": [
+{
+"data": "",
+"jogo": "Osasuna 1-3 Real Sociedad",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Real Sociedad 3-1 Osasuna",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Osasuna 2-1 Real Sociedad",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Barcelona x Espanyol": [
+{
+"data": "",
+"jogo": "Barcelona 4-1 Espanyol",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Espanyol 0-2 Barcelona",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Barcelona 3-1 Espanyol",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Sevilla x Villarreal": [
+{
+"data": "",
+"jogo": "Villarreal 2-3 Sevilla",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Sevilla 1-2 Villarreal",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Getafe x Real Madrid": [
+{
+"data": "",
+"jogo": "Real Madrid 0-1 Getafe",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "",
+"jogo": "Getafe 0-1 Real Madrid",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Lens x Paris Saint-Germain": [
+{
+"data": "2026-08-16",
+"jogo": "Lens 1-0 Paris Saint-Germain",
+"sequencia": "1-0 32'",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
+"data": "2026-05-13",
+"jogo": "Lens 0-2 Paris Saint-Germain",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Auxerre x Lorient": [
+{
+"data": "",
+"jogo": "Lorient 2-2 Auxerre",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Le Havre x Paris FC": [
+{
+"data": "",
+"jogo": "Paris FC 3-2 Le Havre",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+}
+],
+"Lille x Strasbourg": [
+{
+"data": "",
+"jogo": "Lille 1-4 Strasbourg",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+],
+"Brest x Marseille": [
+{
+"data": "2026-02-20",
+"jogo": "Brest 2-0 Marseille",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
+"data": "2025-11-08",
+"jogo": "Marseille 3-0 Brest",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+}
+]
 }
 }

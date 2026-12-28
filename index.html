@@ -55,7 +55,11 @@ h2 { font-size: 18px; font-weight: 600; margin: 8px 0 12px; }
 .form { display: grid; gap: 8px; }
 .f-row { display: grid; grid-template-columns: minmax(0, 7.5em) auto 1fr; align-items: center; gap: 10px; }
 .f-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.f-dots { display: flex; gap: 5px; }
+.f-dots { display: flex; flex-wrap: wrap; gap: 5px; }
+.g-only { display: flex; gap: 6px; margin: 8px 0 2px; font-size: 13px; }
+.g-only button { font: inherit; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line, #3334); background: transparent; color: inherit; cursor: pointer; }
+.g-only button.on { background: var(--ok, #1f9d55); border-color: transparent; color: #fff; }
+.games.only-pa .g-row.k-no { display: none; }
 .f-none { font-size: 12px; color: var(--muted); }
 .f-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .dot2 { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: none; }
@@ -148,7 +152,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 </style>
 </head>
 <body>
-<div id="intro" role="img" aria-label="Radar procurando jogos nas 5 grandes ligas"><canvas id="radar" width="1120" height="1120"></canvas><div class="cap" id="cap">Varrendo as 5 grandes ligas…</div><div id="load" aria-hidden="true"><div class="ld"><div class="ld-t">Analisando os jogos</div><div class="ld-pct" id="ldpct">0%</div><div class="ld-bar"><div class="ld-fill" id="ldfill"></div></div><ul class="ld-steps" id="ldsteps"><li>Puxando os últimos 5 jogos de cada time</li><li>Conferindo os confrontos diretos</li><li>Contando PA e DG na sequência dos gols</li><li>Calculando as notas e o ranking</li></ul><div class="ld-tick" id="ldtick"></div><div class="ld-done" id="lddone">Análise pronta</div></div></div><div class="skip">toque para pular</div></div>
+<div id="intro" role="img" aria-label="Radar procurando jogos nas 5 grandes ligas"><canvas id="radar" width="1120" height="1120"></canvas><div class="cap" id="cap">Varrendo as 5 grandes ligas…</div><div id="load" aria-hidden="true"><div class="ld"><div class="ld-t">Analisando os jogos</div><div class="ld-pct" id="ldpct">0%</div><div class="ld-bar"><div class="ld-fill" id="ldfill"></div></div><ul class="ld-steps" id="ldsteps"><li>Puxando a temporada inteira de cada time</li><li>Conferindo os confrontos diretos</li><li>Contando PA e DG na sequência dos gols</li><li>Calculando as notas e o ranking</li></ul><div class="ld-tick" id="ldtick"></div><div class="ld-done" id="lddone">Análise pronta</div></div></div><div class="skip">toque para pular</div></div>
 <div class="wrap">
   <h1>Radar Duplo Green</h1>
   <p class="lede">Os jogos da semana nas 5 grandes ligas com mais cara de "um time abre 2 gols e o outro busca o empate ou a virada". Destaque agora: <b id="top">—</b>.</p>
@@ -182,7 +186,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     <summary>Como o radar escolhe os jogos</summary>
     <p>Todo dia de manhã o Claude pesquisa os jogos dos próximos 7 dias da Premier League, LaLiga, Serie A, Bundesliga e Ligue 1 e dá uma nota de 0 a 100 para cada um. A nota pesa, nesta ordem:</p>
     <ul>
-      <li><strong>Histórico de PA, DG e reações</strong> (maior peso): os últimos jogos de cada time e os confrontos diretos, com a sequência dos gols. Conta quantas vezes alguém abriu 2 gols (PA), quantas vezes quem abriu cedeu o empate ou a virada (DG) e quantas vezes quem estava 2 atrás ainda marcou (reagiu).</li>
+      <li><strong>Histórico de PA, DG e reações</strong> (maior peso): todos os jogos da temporada de cada time (liga, copas e Europa), com peso extra para os 5 mais recentes, e os confrontos diretos, com a sequência dos gols. Conta quantas vezes alguém abriu 2 gols (PA), quantas vezes quem abriu cedeu o empate ou a virada (DG) e quantas vezes quem estava 2 atrás ainda marcou (reagiu).</li>
       <li><strong>Alguém consegue abrir 2?</strong> Vale para qualquer um dos dois times, não só o favorito.</li>
       <li><strong>Quem ficar atrás consegue reagir?</strong> Faz gols, joga em casa, já buscou placares.</li>
     </ul>
@@ -464,7 +468,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
       var groups = [[g.mandante, 'recentes_mandante'], [g.visitante, 'recentes_visitante'], ['Confrontos', 'confrontos']];
       if (groups.some(function (x) { return list(g[x[1]]).length; })) {
         var hist = el('div', 'hist');
-        hist.append(el('div', 'h-title', 'Histórico recente'));
+        hist.append(el('div', 'h-title', 'Histórico da temporada (mais recente à esquerda)'));
         var form = el('div', 'form');
         groups.forEach(function (x) {
           var items = list(g[x[1]]);
@@ -479,7 +483,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
           });
           r.append(dots);
           var c = count(items);
-          r.append(el('div', 'f-count', items.length ? (c.dg + ' DG · ' + c.rc + ' c/ reação · ' + c.pa + ' PA') : ''));
+          r.append(el('div', 'f-count', items.length ? (c.pa + ' PA · ' + c.dg + ' DG · ' + c.rc + ' c/ reação em ' + items.length + ' jogos') : ''));
           form.append(r);
         });
         hist.append(form);
@@ -489,14 +493,19 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
         });
         hist.append(leg);
 
-        var det2 = el('details', 'games');
+        var det2 = el('details', 'games only-pa');
         det2.append(el('summary', null, 'Ver jogo a jogo'));
+        var tg = el('div', 'g-only'), b1 = el('button', 'on', 'Só jogos com PA'), b2 = el('button', null, 'Todos os jogos');
+        b1.type = b2.type = 'button';
+        b1.onclick = function () { det2.classList.add('only-pa'); b1.classList.add('on'); b2.classList.remove('on'); };
+        b2.onclick = function () { det2.classList.remove('only-pa'); b2.classList.add('on'); b1.classList.remove('on'); };
+        tg.append(b1, b2); det2.append(tg);
         groups.forEach(function (x) {
           var items = list(g[x[1]]);
           if (!items.length) return;
           det2.append(el('h4', 'g-team', x[1] === 'confrontos' ? 'Confrontos diretos' : x[0]));
           items.forEach(function (it) {
-            var row = el('div', 'g-row'), top = el('div', 'g-top');
+            var row = el('div', 'g-row k-' + kind(it)), top = el('div', 'g-top');
             if (it.jogo) {
               top.append(el('span', 'g-opp', it.jogo));
             } else {

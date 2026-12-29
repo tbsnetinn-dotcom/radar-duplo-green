@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-28T12:00:00Z",
+ "atualizado_em": "2026-12-29T09:42:53Z",
  "tabelas": {
   "Premier League": {
    "Arsenal": [
@@ -658,6 +658,32 @@
    "hora": "16:45",
    "mandante": "Lens",
    "visitante": "Paris Saint-Germain"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Semana",
+   "value": "Terça 29/12/2026 a domingo 03/01/2027"
+  },
+  {
+   "label": "Ligas",
+   "value": "Premier League (20 jogos: rodadas 18 e 19), Serie A (10), LaLiga (9; Betis x Alavés é segunda 04/01 e fica pra próxima semana) e Ligue 1 (9). A Bundesliga está na pausa de inverno e volta em 08/01."
+  },
+  {
+   "label": "Horários",
+   "value": "Horário de Brasília"
+  },
+  {
+   "label": "Como a nota é feita",
+   "value": "Nota de 0 a 100 dada pelo Claude. O cenário buscado: qualquer um dos dois times abre 2 gols de vantagem e quem fica atrás reage e empata ou vira. A conta olha as duas direções: a chance de o mandante abrir 2 vezes a chance de o visitante buscar 2 gols depois, mais o contrário. Usa todos os jogos da temporada de cada time (liga, copas e Europa), com peso extra para os 5 mais recentes, e os confrontos diretos. Se um time abre 2 com facilidade mas o outro quase não faz gol ou nunca reagiu quando ficou 2 atrás, a nota cai. Depois entra o contexto da tabela. Time com menos de 10 jogos com placar confirmado deixa a nota limitada a 60."
+  },
+  {
+   "label": "Tabela",
+   "value": "Premier League depois da rodada 17 (27/12). Serie A até 20/12, LaLiga até 21/12 e Ligue 1 até 13/12, já que essas ligas estavam paradas desde então."
+  },
+  {
+   "label": "Fontes",
+   "value": "Páginas de temporada 2026–27 dos clubes e das ligas na Wikipedia (inglês, italiano, espanhol e francês), cruzando o jogo dos dois lados quando um time não tinha página. Quando um jogo só tinha o placar, sem os minutos dos gols, ele aparece sem a sequência e só conta PA se o placar final provar. Alguns times da Ligue 1 (Nice, Troyes, Lorient, Le Mans) e o Deportivo têm menos jogos com minutos."
   }
  ]
 }

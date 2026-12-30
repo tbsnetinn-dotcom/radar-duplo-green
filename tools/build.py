@@ -7,9 +7,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from gen import build
 H = json.load(open('historico.json')); S = json.load(open('tools/semana.json'))
 T, CA = H['times'], H.get('confrontos_anteriores', {})
-NT = {'Premier League': 20, 'Serie A': 20, 'LaLiga': 20, 'Ligue 1': 18, 'Bundesliga': 18}
-PFX = {'Premier League': 'pl', 'Serie A': 'sa', 'LaLiga': 'll', 'Ligue 1': 'l1', 'Bundesliga': 'bl'}
-def slug(s): return re.sub(r'[^a-z]', '', s.lower().replace('á','a').replace('é','e').replace('í','i').replace('ó','o').replace('ú','u').replace('ñ','n').replace('ü','u').replace('ö','o'))[:3]
+NT = {'Premier League': 20, 'Serie A': 20, 'LaLiga': 20, 'Ligue 1': 18, 'Bundesliga': 18, 'Eredivisie': 18, 'Süper Lig': 18}
+PFX = {'Premier League': 'pl', 'Serie A': 'sa', 'LaLiga': 'll', 'Ligue 1': 'l1', 'Bundesliga': 'bl', 'Eredivisie': 'ne', 'Süper Lig': 'tr'}
+def slug(s): return re.sub(r'[^a-z]', '', s.lower().replace('á','a').replace('é','e').replace('í','i').replace('ó','o').replace('ú','u').replace('ñ','n').replace('ü','u').replace('ö','o').replace('ş','s').replace('ç','c').replace('ğ','g').replace('ı','i'))[:3]
 def base(a): return re.sub(r' \(.*\)$', '', a)
 def season_h2h(m, v):
     out = []

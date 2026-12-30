@@ -152,10 +152,10 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 </style>
 </head>
 <body>
-<div id="intro" role="img" aria-label="Radar procurando jogos nas 5 grandes ligas"><canvas id="radar" width="1120" height="1120"></canvas><div class="cap" id="cap">Varrendo as 5 grandes ligas…</div><div id="load" aria-hidden="true"><div class="ld"><div class="ld-t">Analisando os jogos</div><div class="ld-pct" id="ldpct">0%</div><div class="ld-bar"><div class="ld-fill" id="ldfill"></div></div><ul class="ld-steps" id="ldsteps"><li>Puxando a temporada inteira de cada time</li><li>Conferindo os confrontos diretos</li><li>Contando PA e DG na sequência dos gols</li><li>Calculando as notas e o ranking</li></ul><div class="ld-tick" id="ldtick"></div><div class="ld-done" id="lddone">Análise pronta</div></div></div><div class="skip">toque para pular</div></div>
+<div id="intro" role="img" aria-label="Radar procurando jogos nas ligas da Europa"><canvas id="radar" width="1120" height="1120"></canvas><div class="cap" id="cap">Varrendo as ligas da Europa…</div><div id="load" aria-hidden="true"><div class="ld"><div class="ld-t">Analisando os jogos</div><div class="ld-pct" id="ldpct">0%</div><div class="ld-bar"><div class="ld-fill" id="ldfill"></div></div><ul class="ld-steps" id="ldsteps"><li>Puxando a temporada inteira de cada time</li><li>Conferindo os confrontos diretos</li><li>Contando PA e DG na sequência dos gols</li><li>Calculando as notas e o ranking</li></ul><div class="ld-tick" id="ldtick"></div><div class="ld-done" id="lddone">Análise pronta</div></div></div><div class="skip">toque para pular</div></div>
 <div class="wrap">
   <h1>Radar Duplo Green</h1>
-  <p class="lede">Os jogos da semana nas 5 grandes ligas com mais cara de "um time abre 2 gols e o outro busca o empate ou a virada". Destaque agora: <b id="top">—</b>.</p>
+  <p class="lede">Os jogos da semana nas principais ligas da Europa com mais cara de "um time abre 2 gols e o outro busca o empate ou a virada". Destaque agora: <b id="top">—</b>.</p>
   <p class="upd" id="upd">Carregando…</p>
 
   <div class="bar">
@@ -184,7 +184,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 
   <details>
     <summary>Como o radar escolhe os jogos</summary>
-    <p>Todo dia de manhã o Claude pesquisa os jogos dos próximos 7 dias da Premier League, LaLiga, Serie A, Bundesliga e Ligue 1 e dá uma nota de 0 a 100 para cada um. A nota pesa, nesta ordem:</p>
+    <p>Todo dia de manhã o Claude pesquisa os jogos dos próximos 7 dias da Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie e Süper Lig e dá uma nota de 0 a 100 para cada um. A nota pesa, nesta ordem:</p>
     <ul>
       <li><strong>Histórico de PA, DG e reações</strong> (maior peso): todos os jogos da temporada de cada time (liga, copas e Europa), com peso extra para os 5 mais recentes, e os confrontos diretos, com a sequência dos gols. Conta quantas vezes alguém abriu 2 gols (PA), quantas vezes quem abriu cedeu o empate ou a virada (DG) e quantas vezes quem estava 2 atrás ainda marcou (reagiu).</li>
       <li><strong>Alguém consegue abrir 2?</strong> Vale para qualquer um dos dois times, não só o favorito.</li>
@@ -202,22 +202,25 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
   var PX = Math.min(W, Math.round((cv.getBoundingClientRect().width || 400) * Math.min(window.devicePixelRatio || 1, 2)));
   cv.width = cv.height = PX;
   var SC = PX / W, fixo = null;
-  var LON0 = 5, LAT0 = 47, RANGE = 11.5, KX = Math.cos(LAT0 * Math.PI / 180);
+  var LON0 = 15, LAT0 = 46, RANGE = 16.5, KX = Math.cos(LAT0 * Math.PI / 180);
   var PLACES = [
     { liga: 'Premier League', pais: 'Inglaterra', lon: -1.6, lat: 52.6 },
     { liga: 'LaLiga', pais: 'Espanha', lon: -3.7, lat: 40.3 },
     { liga: 'Serie A', pais: 'Itália', lon: 12.2, lat: 42.6 },
     { liga: 'Bundesliga', pais: 'Alemanha', lon: 10.2, lat: 51.0 },
-    { liga: 'Ligue 1', pais: 'França', lon: 2.4, lat: 46.6 }
+    { liga: 'Ligue 1', pais: 'França', lon: 2.4, lat: 46.6 },
+    { liga: 'Eredivisie', pais: 'Holanda', lon: 5.4, lat: 52.3 },
+    { liga: 'Süper Lig', pais: 'Turquia', lon: 33.0, lat: 39.2 }
   ];
   // Contornos simplificados (lon, lat), só para dar a silhueta.
   var COAST = [
     [[-5.7,50.0],[-3.0,50.6],[1.4,51.1],[1.7,52.7],[0.2,53.5],[-0.5,54.5],[-1.6,55.6],[-3.0,56.0],[-2.0,57.6],[-3.3,58.6],[-5.0,58.6],[-6.2,57.5],[-5.6,56.3],[-4.9,55.0],[-3.0,54.0],[-3.0,53.4],[-4.6,53.3],[-4.1,52.3],[-5.3,51.8],[-4.0,51.5],[-5.7,50.0]],
     [[-6.0,52.0],[-6.2,53.9],[-7.3,55.3],[-8.5,54.5],[-10.0,53.4],[-9.8,51.6],[-8.0,51.7],[-6.0,52.0]],
-    [[-8.9,43.2],[-7.0,43.6],[-3.5,43.5],[-1.8,43.4],[-1.4,44.6],[-1.2,46.2],[-2.3,47.2],[-4.6,47.9],[-4.4,48.6],[-1.6,48.7],[0.2,49.7],[1.6,50.9],[2.5,51.1],[3.6,51.4],[4.0,52.0],[4.7,52.9],[5.5,53.4],[7.0,53.6],[8.6,53.9],[8.9,54.9],[8.2,55.5],[8.1,56.8],[10.6,57.7],[10.5,56.5],[12.0,54.4],[14.2,53.9],[18.0,54.8],[21.0,55.0],[23,57],[24,61],[30,61],[30,45],[28.6,44.0],[28.0,41.5],[26.0,40.8],[22.9,40.6],[23.3,39.1],[22.6,36.5],[21.2,37.8],[20.2,39.6],[19.4,41.9],[18.5,42.5],[17.0,43.2],[15.2,44.3],[14.3,45.3],[13.6,45.7],[12.4,45.4],[12.3,44.3],[13.6,43.5],[14.6,42.0],[16.2,41.4],[18.5,40.2],[17.1,39.4],[17.1,38.9],[16.1,38.0],[15.7,38.2],[16.2,39.4],[15.6,40.1],[14.0,40.8],[12.5,41.6],[11.1,42.4],[10.5,43.3],[9.7,44.1],[8.4,44.2],[7.0,43.6],[5.0,43.3],[3.2,43.0],[3.2,41.9],[1.0,41.0],[0.0,39.8],[-0.4,38.4],[-1.6,37.3],[-2.1,36.7],[-4.4,36.7],[-5.6,36.0],[-6.3,36.8],[-7.4,37.2],[-8.9,37.0],[-8.8,38.7],[-9.4,39.4],[-8.7,41.2],[-8.9,43.2]],
+    [[-8.9,43.2],[-7.0,43.6],[-3.5,43.5],[-1.8,43.4],[-1.4,44.6],[-1.2,46.2],[-2.3,47.2],[-4.6,47.9],[-4.4,48.6],[-1.6,48.7],[0.2,49.7],[1.6,50.9],[2.5,51.1],[3.6,51.4],[4.0,52.0],[4.7,52.9],[5.5,53.4],[7.0,53.6],[8.6,53.9],[8.9,54.9],[8.2,55.5],[8.1,56.8],[10.6,57.7],[10.5,56.5],[12.0,54.4],[14.2,53.9],[18.0,54.8],[21.0,55.0],[23,57],[24,61],[44,61],[44,47],[38.2,47.1],[35,45.3],[33.5,44.5],[31.5,46.6],[30.0,45.8],[28.6,44.0],[28.0,41.5],[26.0,40.8],[22.9,40.6],[23.3,39.1],[22.6,36.5],[21.2,37.8],[20.2,39.6],[19.4,41.9],[18.5,42.5],[17.0,43.2],[15.2,44.3],[14.3,45.3],[13.6,45.7],[12.4,45.4],[12.3,44.3],[13.6,43.5],[14.6,42.0],[16.2,41.4],[18.5,40.2],[17.1,39.4],[17.1,38.9],[16.1,38.0],[15.7,38.2],[16.2,39.4],[15.6,40.1],[14.0,40.8],[12.5,41.6],[11.1,42.4],[10.5,43.3],[9.7,44.1],[8.4,44.2],[7.0,43.6],[5.0,43.3],[3.2,43.0],[3.2,41.9],[1.0,41.0],[0.0,39.8],[-0.4,38.4],[-1.6,37.3],[-2.1,36.7],[-4.4,36.7],[-5.6,36.0],[-6.3,36.8],[-7.4,37.2],[-8.9,37.0],[-8.8,38.7],[-9.4,39.4],[-8.7,41.2],[-8.9,43.2]],
     [[12.4,38.1],[15.6,38.3],[15.1,36.7],[12.4,37.6],[12.4,38.1]],
     [[8.4,39.0],[9.8,40.9],[9.2,41.3],[8.2,40.9],[8.4,39.0]],
-    [[8.6,41.9],[9.4,43.0],[9.6,42.2],[9.2,41.4],[8.6,41.9]]
+    [[8.6,41.9],[9.4,43.0],[9.6,42.2],[9.2,41.4],[8.6,41.9]],
+    [[26.0,40.0],[26.2,41.7],[28.0,41.9],[31.2,41.1],[33.5,42.0],[36.0,41.7],[38.3,40.9],[41.5,41.5],[44.8,39.7],[44.3,37.2],[42.3,37.1],[36.6,36.3],[36.1,35.8],[35.8,36.7],[34.6,36.8],[32.5,36.1],[30.6,36.7],[29.2,36.3],[27.4,37.0],[26.3,38.3],[26.7,39.4],[26.0,40.0]]
   ];
   function xy(lon, lat) { return [C + ((lon - LON0) * KX) / RANGE * R, C - (lat - LAT0) / RANGE * R]; }
   var blips = [], found = null, lit = {}, start = 0, raf = 0, done = false;
@@ -287,7 +290,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
       ctx.font = '600 26px ui-monospace, Menlo, Consolas, monospace'; ctx.textAlign = 'center';
       ctx.fillStyle = on ? (p.n ? 'rgba(200,255,220,.95)' : 'rgba(160,190,175,.55)') : 'rgba(160,220,185,.35)';
       var lx = p.x, ly = p.y - 62;
-      if (p.liga === 'Ligue 1') ly = p.y + 60;
+      if (p.liga === 'Ligue 1' || p.liga === 'Eredivisie') ly = p.y + 60;
       ctx.fillText(p.pais.toUpperCase(), lx, ly);
       if (on) {
         ctx.font = '22px ui-monospace, Menlo, Consolas, monospace';
@@ -305,7 +308,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
 
     if (found && el > SPIN * 1.05) {
       var n = found.length, best = found[0];
-      cap.replaceChildren(document.createTextNode(n ? n + ' jogos encontrados · analisando…' : 'Nenhum jogo nas 5 ligas esta semana'));
+      cap.replaceChildren(document.createTextNode(n ? n + ' jogos encontrados · analisando…' : 'Nenhum jogo nas ligas esta semana'));
       if (best) { var sm = document.createElement('small'); sm.textContent = 'Destaque: ' + best.mandante + ' x ' + best.visitante + ' · nota ' + best.nota; cap.append(sm); }
     }
     if (el >= TOTAL && found) return (reduce || !found.length) ? finish() : loading();
@@ -347,7 +350,7 @@ details p, details li { color: var(--muted); line-height: 1.5; max-width: 70ch; 
     cancelAnimationFrame(ltimer); intro.classList.remove('zoom'); document.getElementById('lddone').classList.remove('on');
     document.getElementById('ldfill').style.width = '0'; document.getElementById('ldpct').textContent = '0%';
     document.querySelectorAll('#ldsteps li').forEach(function (li) { li.className = ''; }); document.getElementById('ldtick').replaceChildren();
-    done = false; start = 0; lit = {}; cap.textContent = 'Varrendo as 5 grandes ligas…';
+    done = false; start = 0; lit = {}; cap.textContent = 'Varrendo as ligas da Europa…';
     intro.style.display = ''; intro.classList.remove('hide'); document.documentElement.style.overflow = 'hidden';
     raf = requestAnimationFrame(frame);
   }

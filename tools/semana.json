@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-29T09:42:53Z",
+ "atualizado_em": "2026-12-30T09:43:52Z",
  "tabelas": {
   "Premier League": {
    "Arsenal": [
@@ -8,23 +8,23 @@
    ],
    "Manchester City": [
     2,
-    34
+    35
    ],
    "Brighton": [
     3,
-    33
+    34
    ],
-   "Liverpool": [
+   "Leeds": [
     4,
     30
    ],
-   "Aston Villa": [
+   "Liverpool": [
     5,
-    28
+    30
    ],
-   "Leeds": [
+   "Aston Villa": [
     6,
-    27
+    28
    ],
    "Brentford": [
     7,
@@ -34,27 +34,27 @@
     8,
     26
    ],
-   "Hull City": [
+   "Newcastle": [
     9,
     25
    ],
-   "Newcastle": [
+   "Hull City": [
     10,
     25
    ],
    "Tottenham": [
     11,
-    23
+    24
    ],
    "Bournemouth": [
     12,
     23
    ],
-   "Nottingham Forest": [
-    13,
-    18
-   ],
    "Everton": [
+    13,
+    19
+   ],
+   "Nottingham Forest": [
     14,
     18
    ],
@@ -323,27 +323,6 @@
   }
  },
  "jogos": [
-  {
-   "liga": "Premier League",
-   "data": "2026-12-29",
-   "hora": "16:30",
-   "mandante": "Hull City",
-   "visitante": "Leeds"
-  },
-  {
-   "liga": "Premier League",
-   "data": "2026-12-29",
-   "hora": "16:30",
-   "mandante": "Tottenham",
-   "visitante": "Brighton"
-  },
-  {
-   "liga": "Premier League",
-   "data": "2026-12-29",
-   "hora": "17:15",
-   "mandante": "Everton",
-   "visitante": "Manchester City"
-  },
   {
    "liga": "Premier League",
    "data": "2026-12-30",
@@ -663,11 +642,11 @@
  "meta": [
   {
    "label": "Semana",
-   "value": "Terça 29/12/2026 a domingo 03/01/2027"
+   "value": "Quarta 30/12/2026 a domingo 03/01/2027"
   },
   {
    "label": "Ligas",
-   "value": "Premier League (20 jogos: rodadas 18 e 19), Serie A (10), LaLiga (9; Betis x Alavés é segunda 04/01 e fica pra próxima semana) e Ligue 1 (9). A Bundesliga está na pausa de inverno e volta em 08/01."
+   "value": "Premier League (17 jogos: fim da rodada 18 e rodada 19), Serie A (10), LaLiga (9; Betis x Alavés é segunda 04/01 e fica pra próxima semana) e Ligue 1 (9). A Bundesliga está na pausa de inverno e volta em 08/01."
   },
   {
    "label": "Horários",
@@ -679,7 +658,7 @@
   },
   {
    "label": "Tabela",
-   "value": "Premier League depois da rodada 17 (27/12). Serie A até 20/12, LaLiga até 21/12 e Ligue 1 até 13/12, já que essas ligas estavam paradas desde então."
+   "value": "Premier League até 29/12 (rodada 18 parcial). Serie A até 20/12, LaLiga até 21/12 e Ligue 1 até 13/12, já que essas ligas estavam paradas desde então."
   },
   {
    "label": "Fontes",

@@ -1,5 +1,5 @@
 {
-"atualizado_em": "2026-12-28",
+"atualizado_em": "2026-12-30",
 "temporada": "2026-27",
 "times": {
 "Alavés": [
@@ -2630,6 +2630,16 @@
 ],
 "Brighton": [
 {
+"data": "2026-12-29",
+"adversario": "Tottenham",
+"local": "F",
+"placar": "1-1",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
 "data": "2026-12-26",
 "adversario": "Fulham",
 "local": "F",
@@ -4740,6 +4750,16 @@
 ],
 "Everton": [
 {
+"data": "2026-12-29",
+"adversario": "Manchester City",
+"local": "C",
+"placar": "0-0",
+"sequencia": "sem gols",
+"pa": false,
+"dg": false,
+"reacao": false
+},
+{
 "data": "2026-12-26",
 "adversario": "Sunderland",
 "local": "C",
@@ -5951,6 +5971,16 @@
 }
 ],
 "Hull City": [
+{
+"data": "2026-12-29",
+"adversario": "Leeds",
+"local": "C",
+"placar": "0-5",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
 {
 "data": "2026-12-26",
 "adversario": "Liverpool",
@@ -7368,6 +7398,16 @@
 ],
 "Leeds": [
 {
+"data": "2026-12-29",
+"adversario": "Hull City",
+"local": "F",
+"placar": "5-0",
+"sequencia": "",
+"pa": true,
+"dg": false,
+"reacao": false
+},
+{
 "data": "2026-12-26",
 "adversario": "Aston Villa",
 "local": "F",
@@ -8701,6 +8741,16 @@
 }
 ],
 "Manchester City": [
+{
+"data": "2026-12-29",
+"adversario": "Everton",
+"local": "F",
+"placar": "0-0",
+"sequencia": "sem gols",
+"pa": false,
+"dg": false,
+"reacao": false
+},
 {
 "data": "2026-12-26",
 "adversario": "Newcastle",
@@ -14145,6 +14195,16 @@
 }
 ],
 "Tottenham": [
+{
+"data": "2026-12-29",
+"adversario": "Brighton",
+"local": "C",
+"placar": "1-1",
+"sequencia": "",
+"pa": false,
+"dg": false,
+"reacao": false
+},
 {
 "data": "2026-12-26",
 "adversario": "Bournemouth",

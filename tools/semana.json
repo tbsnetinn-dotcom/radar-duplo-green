@@ -1,10 +1,10 @@
 {
- "atualizado_em": "2026-12-30T09:43:52Z",
+ "atualizado_em": "2026-12-31T09:46:24Z",
  "tabelas": {
   "Premier League": {
    "Arsenal": [
     1,
-    38
+    41
    ],
    "Manchester City": [
     2,
@@ -14,61 +14,61 @@
     3,
     34
    ],
-   "Leeds": [
-    4,
-    30
-   ],
    "Liverpool": [
+    4,
+    33
+   ],
+   "Leeds": [
     5,
     30
    ],
-   "Aston Villa": [
-    6,
-    28
-   ],
    "Brentford": [
-    7,
-    26
+    6,
+    29
    ],
    "Chelsea": [
+    7,
+    29
+   ],
+   "Aston Villa": [
     8,
-    26
+    28
    ],
    "Newcastle": [
     9,
-    25
+    26
+   ],
+   "Bournemouth": [
+    10,
+    26
    ],
    "Hull City": [
-    10,
+    11,
     25
    ],
    "Tottenham": [
-    11,
+    12,
     24
    ],
-   "Bournemouth": [
-    12,
-    23
-   ],
-   "Everton": [
+   "Nottingham Forest": [
     13,
     19
    ],
-   "Nottingham Forest": [
+   "Everton": [
     14,
-    18
+    19
    ],
-   "Sunderland": [
+   "Manchester United": [
     15,
     17
    ],
-   "Coventry": [
+   "Sunderland": [
     16,
-    16
+    17
    ],
-   "Manchester United": [
+   "Coventry": [
     17,
-    14
+    16
    ],
    "Fulham": [
     18,
@@ -323,55 +323,6 @@
   }
  },
  "jogos": [
-  {
-   "liga": "Premier League",
-   "data": "2026-12-30",
-   "hora": "16:30",
-   "mandante": "Fulham",
-   "visitante": "Arsenal"
-  },
-  {
-   "liga": "Premier League",
-   "data": "2026-12-30",
-   "hora": "16:30",
-   "mandante": "Coventry",
-   "visitante": "Brentford"
-  },
-  {
-   "liga": "Premier League",
-   "data": "2026-12-30",
-   "hora": "16:30",
-   "mandante": "Newcastle",
-   "visitante": "Nottingham Forest"
-  },
-  {
-   "liga": "Premier League",
-   "data": "2026-12-30",
-   "hora": "16:30",
-   "mandante": "Manchester United",
-   "visitante": "Sunderland"
-  },
-  {
-   "liga": "Premier League",
-   "data": "2026-12-30",
-   "hora": "16:30",
-   "mandante": "Crystal Palace",
-   "visitante": "Bournemouth"
-  },
-  {
-   "liga": "Premier League",
-   "data": "2026-12-30",
-   "hora": "17:15",
-   "mandante": "Ipswich",
-   "visitante": "Chelsea"
-  },
-  {
-   "liga": "Premier League",
-   "data": "2026-12-30",
-   "hora": "17:15",
-   "mandante": "Aston Villa",
-   "visitante": "Liverpool"
-  },
   {
    "liga": "Premier League",
    "data": "2027-01-01",
@@ -642,11 +593,11 @@
  "meta": [
   {
    "label": "Semana",
-   "value": "Quarta 30/12/2026 a domingo 03/01/2027"
+   "value": "Quinta 31/12/2026 a domingo 03/01/2027"
   },
   {
    "label": "Ligas",
-   "value": "Premier League (17 jogos: fim da rodada 18 e rodada 19), Serie A (10), LaLiga (9; Betis x Alavés é segunda 04/01 e fica pra próxima semana) e Ligue 1 (9). A Bundesliga está na pausa de inverno e volta em 08/01."
+   "value": "Premier League (10 jogos: Leeds x Everton e a rodada 19), Serie A (10), LaLiga (9; Betis x Alavés é segunda 04/01 e fica pra próxima semana) e Ligue 1 (9). Bundesliga e Eredivisie voltam da pausa em 08/01 e a Süper Lig em 15/01."
   },
   {
    "label": "Horários",
@@ -658,7 +609,7 @@
   },
   {
    "label": "Tabela",
-   "value": "Premier League até 29/12 (rodada 18 parcial). Serie A até 20/12, LaLiga até 21/12 e Ligue 1 até 13/12, já que essas ligas estavam paradas desde então."
+   "value": "Premier League depois da rodada 18 (30/12). Serie A até 20/12, LaLiga até 21/12 e Ligue 1 até 13/12, já que essas ligas estavam paradas desde então."
   },
   {
    "label": "Fontes",

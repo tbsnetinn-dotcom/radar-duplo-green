@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2027-01-01T09:42:55Z",
+ "atualizado_em": "2027-01-02T09:43:39Z",
  "tabelas": {
   "Premier League": {
    "Arsenal": [
@@ -20,7 +20,7 @@
    ],
    "Leeds": [
     5,
-    30
+    33
    ],
    "Brentford": [
     6,
@@ -325,13 +325,6 @@
  "jogos": [
   {
    "liga": "Premier League",
-   "data": "2027-01-01",
-   "hora": "17:00",
-   "mandante": "Leeds",
-   "visitante": "Everton"
-  },
-  {
-   "liga": "Premier League",
    "data": "2027-01-02",
    "hora": "09:30",
    "mandante": "Brighton",
@@ -593,11 +586,11 @@
  "meta": [
   {
    "label": "Semana",
-   "value": "Sexta 01/01/2027 a domingo 03/01/2027"
+   "value": "Sábado 02/01/2027 a domingo 03/01/2027"
   },
   {
    "label": "Ligas",
-   "value": "Premier League (10 jogos: Leeds x Everton e a rodada 19), Serie A (10), LaLiga (9; Betis x Alavés é segunda 04/01 e fica pra próxima semana) e Ligue 1 (9). Bundesliga e Eredivisie voltam da pausa em 08/01 e a Süper Lig em 15/01."
+   "value": "Premier League (rodada 19, 9 jogos restantes), Serie A (10), LaLiga (9; Betis x Alavés é segunda 04/01 e fica pra próxima semana) e Ligue 1 (9). Bundesliga e Eredivisie voltam da pausa em 08/01 e a Süper Lig em 15/01."
   },
   {
    "label": "Horários",
@@ -609,7 +602,7 @@
   },
   {
    "label": "Tabela",
-   "value": "Premier League depois da rodada 18 (30/12). Serie A até 20/12, LaLiga até 21/12 e Ligue 1 até 13/12, já que essas ligas estavam paradas desde então."
+   "value": "Premier League até 01/01. Serie A até 20/12, LaLiga até 21/12 e Ligue 1 até 13/12, já que essas ligas estavam paradas desde então."
   },
   {
    "label": "Fontes",
